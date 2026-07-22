@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GABRIEL ECCLISSI // portfólio desconstruído</title>
+  <meta name="description" content="Portfólio desconstruído de Gabriel Ecclissi — Desenvolvedor de Software Full Stack. Faço o inimaginável virar produto em produção." />
+  <meta name="author" content="Gabriel Primiano Moreira Ecclissi" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="GABRIEL ECCLISSI // portfólio desconstruído" />
+  <meta property="og:description" content="Desenvolvedor de Software Full Stack. Navegue e veja tudo se deformar. Tem até um Pong jogável no meio do caos." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='monospace'>⌬</text></svg>" />
+</head>
+<body data-deform="0">
+
+  <!-- ===== NOISE / GRAIN OVERLAY ===== -->
+  <div class="grain" aria-hidden="true"></div>
+  <svg class="svg-defs" aria-hidden="true">
+    <filter id="grainFilter"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter>
+    <filter id="gooey"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="goo"/><feComposite in="SourceGraphic" in2="goo"/></filter>
+  </svg>
+
+  <!-- ===== CUSTOM CURSOR ===== -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ===== SCROLL PROGRESS / DEFORM METER ===== -->
+  <div class="hud" aria-hidden="true">
+    <div class="hud-bar"><span class="hud-fill"></span></div>
+    <div class="hud-label">DEFORMAÇÃO <b class="hud-pct">0%</b></div>
+  </div>
+
+  <!-- ===== FIXED NAV ===== -->
+  <nav class="nav">
+    <a href="#topo" class="nav-brand" data-scramble="GE//">GE//</a>
+    <ul class="nav-links">
+      <li><a href="#sobre" data-i18n="nav_sobre" data-scramble="sobre">sobre</a></li>
+      <li><a href="#stack" data-i18n="nav_arsenal" data-scramble="arsenal">arsenal</a></li>
+      <li><a href="#trajetoria" data-i18n="nav_trabalho" data-scramble="trabalho">trabalho</a></li>
+      <li><a href="#promocoes" data-i18n="nav_promocoes" data-scramble="promoções">promoções</a></li>
+      <li><a href="#pong" data-i18n="nav_jogo" data-scramble="jogo">jogo</a></li>
+      <li><a href="#projetos" data-i18n="nav_repos" data-scramble="repos">repos</a></li>
+      <li><a href="#contato" data-i18n="nav_contato" data-scramble="contato">contato</a></li>
+    </ul>
+    <div class="nav-actions">
+      <select class="lang-select" id="langSelect" aria-label="Idioma / Language">
+        <option value="pt">PT · Português</option>
+        <option value="en">EN · English</option>
+        <option value="es">ES · Español</option>
+        <option value="fr">FR · Français</option>
+        <option value="de">DE · Deutsch</option>
+        <option value="it">IT · Italiano</option>
+        <option value="nl">NL · Nederlands</option>
+        <option value="ru">RU · Русский</option>
+        <option value="ja">JA · 日本語</option>
+        <option value="zh">ZH · 中文</option>
+      </select>
+      <button class="destroy-btn" id="destroyBtn" aria-pressed="false">
+        <span data-scramble="DESTRUIR">DESTRUIR</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="topo">
+    <div class="hero-glitch-wrap">
+      <h1 class="hero-title glitch" data-text="ECCLISSI">
+        <span class="line line-a">GABRIEL</span>
+        <span class="line line-b" data-text="ECCLISSI">ECCLISSI</span>
+      </h1>
+    </div>
+
+    <div class="hero-meta">
+      <p class="hero-role" data-i18n="hero_role" data-scramble="DESENVOLVEDOR DE SOFTWARE">DESENVOLVEDOR DE SOFTWARE</p>
+      <p class="hero-sub" data-i18n="hero_sub" data-i18n-html>
+        eu pego o <em>inimaginável</em> e coloco em <em>produção</em>.
+        role a página &mdash; e veja tudo <span class="warp">desmoronar</span>.
+      </p>
+    </div>
+
+    <div class="hero-floaties" aria-hidden="true">
+      <span class="floaty" data-speed="2">{ }</span>
+      <span class="floaty" data-speed="-3">&lt;/&gt;</span>
+      <span class="floaty" data-speed="4">01001</span>
+      <span class="floaty" data-speed="-2">;;</span>
+      <span class="floaty" data-speed="3">██</span>
+      <span class="floaty" data-speed="-4">→</span>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span data-i18n="scroll_hint">role &amp; descubra</span>
+      <span class="scroll-arrow">↓</span>
+    </div>
+  </header>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span data-i18n="marquee">FULL STACK ✳ NODEJS ✳ C# ✳ REACT ✳ GOLANG ✳ NEXTJS ✳ PYTHON ✳ DOCKER ✳ AWS ✳ POSTGRES ✳ IOT ✳ 3D ✳ JOGOS ✳ &nbsp;</span>
+      <span data-i18n="marquee">FULL STACK ✳ NODEJS ✳ C# ✳ REACT ✳ GOLANG ✳ NEXTJS ✳ PYTHON ✳ DOCKER ✳ AWS ✳ POSTGRES ✳ IOT ✳ 3D ✳ JOGOS ✳ &nbsp;</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===== SOBRE ===== -->
+    <section class="section sobre" id="sobre" data-index="00">
+      <div class="sec-head">
+        <span class="sec-num">00</span>
+        <h2 class="sec-title" data-i18n="sec_sobre" data-scramble="quem_é_isso?">quem_é_isso?</h2>
+      </div>
+      <div class="sobre-grid">
+        <div class="sobre-text">
+          <p class="big" data-i18n="sobre_big" data-i18n-html>
+            Sou o <strong>Gabriel Primiano Moreira Ecclissi</strong>. +5 anos transformando
+            problema de cliente em <mark>solução em produção</mark> &mdash; em qualquer linguagem que o problema exigir.
+          </p>
+          <p data-i18n="sobre_p" data-i18n-html>
+            Comecei fazendo <strong>jogos digitais</strong> e nunca larguei a mentalidade de jogo:
+            experimentar, quebrar, iterar. Hoje construo do banco de dados ao pixel &mdash;
+            back, front, IoT, 3D, IA pra refatorar código legado. Autodidata, rápido, e
+            um pouco viciado em resolver o que dizem ser impossível.
+          </p>
+          <ul class="traits">
+            <li data-i18n="trait_1">resolução de problemas</li>
+            <li data-i18n="trait_2">autodidata</li>
+            <li data-i18n="trait_3">aprendizado rápido</li>
+            <li data-i18n="trait_4">comunicativo</li>
+            <li data-i18n="trait_5">empático</li>
+            <li data-i18n="trait_6">resiliente</li>
+          </ul>
+        </div>
+        <aside class="sobre-card">
+          <div class="card-row"><span data-i18n="card_local">local</span><b>Indaiatuba · SP · BR</b></div>
+          <div class="card-row"><span data-i18n="card_status">status</span><b class="blink" data-i18n="card_status_v">buscando emprego</b></div>
+          <div class="card-row"><span data-i18n="card_model">modelo</span><b data-i18n="card_model_v">híbrido / remoto</b></div>
+          <div class="card-row"><span data-i18n="card_langs">línguas</span><b>PT · EN · ES</b></div>
+          <div class="card-row"><span data-i18n="card_exp">exp.</span><b data-i18n="card_exp_v">+5 anos</b></div>
+          <a class="cv-link" href="mailto:gabriel.m.ecclissi@gmail.com" data-i18n="hire_me" data-scramble="me contrate →">me contrate →</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== STACK / ARSENAL ===== -->
+    <section class="section stack" id="stack" data-index="01">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title" data-i18n="sec_stack" data-scramble="arsenal">arsenal</h2>
+      </div>
+      <p class="sec-lead" data-i18n="stack_lead">as ferramentas &mdash; passe o mouse, elas reagem. os números são anos de estrada.</p>
+      <div class="skill-grid" id="skillGrid">
+        <div class="skill" data-lvl="5"><span class="skill-name">NodeJS</span><span class="skill-yrs" data-i18n="yr5">5a</span></div>
+        <div class="skill" data-lvl="5"><span class="skill-name">C# / .NET</span><span class="skill-yrs" data-i18n="yr5">5a</span></div>
+        <div class="skill" data-lvl="5"><span class="skill-name">ReactJS</span><span class="skill-yrs" data-i18n="yr5">5a</span></div>
+        <div class="skill" data-lvl="4"><span class="skill-name">NextJS</span><span class="skill-yrs">•</span></div>
+        <div class="skill" data-lvl="4"><span class="skill-name">TypeScript</span><span class="skill-yrs">•</span></div>
+        <div class="skill" data-lvl="3"><span class="skill-name">Golang</span><span class="skill-yrs" data-i18n="yr2">2a</span></div>
+        <div class="skill" data-lvl="3"><span class="skill-name">Python</span><span class="skill-yrs">•</span></div>
+        <div class="skill" data-lvl="3"><span class="skill-name">PostgreSQL</span><span class="skill-yrs" data-i18n="yr2">2a</span></div>
+        <div class="skill" data-lvl="3"><span class="skill-name">MongoDB</span><span class="skill-yrs" data-i18n="yr2">2a</span></div>
+        <div class="skill" data-lvl="3"><span class="skill-name">MySQL / SQL</span><span class="skill-yrs" data-i18n="yr2">2a</span></div>
+        <div class="skill" data-lvl="3"><span class="skill-name">C / C++</span><span class="skill-yrs" data-i18n="yr2">2a</span></div>
+        <div class="skill" data-lvl="2"><span class="skill-name">Java / Spring</span><span class="skill-yrs" data-i18n="yr1">1a</span></div>
+        <div class="skill" data-lvl="2"><span class="skill-name">NestJS</span><span class="skill-yrs">•</span></div>
+        <div class="skill" data-lvl="2"><span class="skill-name">Docker</span><span class="skill-yrs">•</span></div>
+        <div class="skill" data-lvl="2"><span class="skill-name">AWS</span><span class="skill-yrs" data-i18n="mo6">6m</span></div>
+        <div class="skill" data-lvl="2"><span class="skill-name">Unity / Blender</span><span class="skill-yrs">3D</span></div>
+        <div class="skill" data-lvl="2"><span class="skill-name">Flutter</span><span class="skill-yrs">•</span></div>
+        <div class="skill" data-lvl="2"><span class="skill-name">Figma</span><span class="skill-yrs">•</span></div>
+      </div>
+    </section>
+
+    <!-- ===== TRAJETÓRIA / EXPERIÊNCIA ===== -->
+    <section class="section trajetoria" id="trajetoria" data-index="02">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title" data-i18n="sec_traj" data-scramble="linha_torta_do_tempo">linha_torta_do_tempo</h2>
+      </div>
+
+      <div class="timeline">
+
+        <article class="job" data-side="l">
+          <div class="job-when" data-i18n="job1_when">2026 — atual</div>
+          <h3 class="job-title" data-i18n="job_fullstack">Desenvolvedor Full Stack</h3>
+          <div class="job-co">Ebravo Consultoria <span class="job-tag">GED / ECM</span></div>
+          <p class="job-desc" data-i18n="job1_desc" data-i18n-html>
+            Do zero: uma plataforma de <strong>Gestão Eletrônica da Informação</strong> pra digitalizar
+            e orquestrar o fluxo (workflow) de documentos, cortar custo operacional e cravar segurança
+            documental. Arquitetura, APIs e até IA pra refatorar legado. Equipe de 3, ritmo Scrum.
+          </p>
+          <ul class="job-stack">
+            <li>NextJS</li><li>ReactJS</li><li>Angular</li><li>Java · Spring Boot</li><li>C# · .NET</li>
+          </ul>
+        </article>
+
+        <article class="job" data-side="r">
+          <div class="job-when">2025 — 2026</div>
+          <h3 class="job-title" data-i18n="job_fullstack">Desenvolvedor Full Stack</h3>
+          <div class="job-co">Techfilter · Water Solution <span class="job-tag">IoT / 3D</span></div>
+          <p class="job-desc" data-i18n="job2_desc" data-i18n-html>
+            Projeto <strong>Ecosys</strong>: monitoramento remoto de kits para lagos/aquários ornamentais.
+            App Android em Flutter, dashboards em tempo real via WebSocket, renderização 3D no navegador,
+            pipeline CI/CD na AWS, 2FA + biometria e controle de acesso por perfil (RBAC).
+          </p>
+          <ul class="job-stack">
+            <li>NextJS</li><li>React · Vite · Three.js</li><li>Python · FastAPI</li><li>Flutter</li><li>AWS</li><li>Docker</li><li>MySQL</li>
+          </ul>
+        </article>
+
+        <article class="job" data-side="l">
+          <div class="job-when">2022 — 2025</div>
+          <h3 class="job-title" data-i18n="job_software">Desenvolvedor de Software</h3>
+          <div class="job-co">Lumminy Ltda <span class="job-tag" data-i18n="tag_remote">remoto</span></div>
+          <p class="job-desc" data-i18n="job3_desc" data-i18n-html>
+            Onde nasceu a <strong>Máquina de Promoções</strong> &mdash; a plataforma de campanhas
+            gamificadas e landing pages chamativas que virou <a href="#promocoes" class="inline-link">as promoções aqui embaixo ↓</a>.
+            Também toquei o <strong>Tramar</strong>, MVP de IoT pra monitorar linha de produção em tempo real.
+          </p>
+          <ul class="job-stack">
+            <li>NextJS</li><li>Vercel</li><li>ReactJS</li><li>PostgreSQL</li><li>NestJS</li><li>C / C++</li><li>RethinkDB</li><li>AWS</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== PROMOÇÕES ===== -->
+    <section class="section promocoes" id="promocoes" data-index="03">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title" data-i18n="sec_promo" data-scramble="a_máquina_de_promoções">a_máquina_de_promoções</h2>
+      </div>
+      <p class="sec-lead" data-i18n="promo_lead" data-i18n-html>
+        campanhas premiadas de verdade que rodaram na plataforma que ajudei a construir.
+        raspadinha, número da sorte, quiz, sorteio &mdash; tudo no ar, em produção.
+        <b>passe o mouse / toque pra raspar.</b>
+      </p>
+
+      <div class="promo-grid" id="promoGrid">
+        <div class="promo-card" style="--c:#e8c547"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k1">promoção</span><span class="promo-name">MINGAU PREMIADO</span><span class="promo-prize" data-i18n="promo_p1">barras de ouro + PicPay</span></div></div>
+        <div class="promo-card" style="--c:#ff5470"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k2">sorteio</span><span class="promo-name">ZÉ BRASIL</span><span class="promo-prize" data-i18n="promo_p2">R$ 1 milhão · 28 carros 0km</span></div></div>
+        <div class="promo-card" style="--c:#4ea8de"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k3">rádio</span><span class="promo-name">BAND FM</span><span class="promo-prize" data-i18n="promo_p3">carro zero km</span></div></div>
+        <div class="promo-card" style="--c:#ff8c42"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k4">super bowl</span><span class="promo-name">PIZZA HUT</span><span class="promo-prize" data-i18n="promo_p4">dá um hut no super bowl</span></div></div>
+        <div class="promo-card" style="--c:#c77dff"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k5">volta às aulas</span><span class="promo-name">TRIS</span><span class="promo-prize" data-i18n="promo_p5">volta às aulas premiado</span></div></div>
+        <div class="promo-card" style="--c:#06d6a0"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k6">25 anos</span><span class="promo-name">LOJAS REDE</span><span class="promo-prize" data-i18n="promo_p6">+festa +prêmios +chances</span></div></div>
+        <div class="promo-card" style="--c:#adb5bd"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k7">bem-estar</span><span class="promo-name">MENOALIV</span><span class="promo-prize" data-i18n="promo_p7">amor que faz história</span></div></div>
+        <div class="promo-card" style="--c:#ff70a6"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k8">beauty fair</span><span class="promo-name">ANYLOVY</span><span class="promo-prize" data-i18n="promo_p8">feira internacional de beleza</span></div></div>
+      </div>
+      <p class="promo-note" data-i18n="promo_note">* marcas dos clientes das campanhas. logos não reproduzidos — só a vibe do que foi ao ar.</p>
+    </section>
+
+    <!-- ===== PONG ===== -->
+    <section class="section pong-sec" id="pong" data-index="04">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title" data-i18n="sec_pong" data-scramble="zona_de_jogo">zona_de_jogo</h2>
+      </div>
+      <p class="sec-lead" data-i18n="pong_lead" data-i18n-html>
+        um <strong>PONG de verdade</strong>, jogável aqui dentro. sua raquete é a
+        <b>barra de rolagem</b> à esquerda: <b>arraste-a</b> pra cima e pra baixo.
+        (ou arraste no tabuleiro / use ↑ ↓ / o dedo). primeiro a <b>5</b> vence.
+      </p>
+
+      <div class="pong-wrap">
+        <!-- the draggable "scrollbar" that controls the paddle -->
+        <div class="pong-scroller" id="pongScroller" role="slider" data-i18n-aria-label="pong_scroller_aria" aria-label="Raquete — arraste para jogar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+          <div class="pong-handle" id="pongHandle">
+            <span class="grip"></span><span class="grip"></span><span class="grip"></span>
+          </div>
+        </div>
+
+        <div class="pong-stage">
+          <div class="pong-score">
+            <span class="ps you"><span data-i18n="pong_you">VOCÊ</span> <b id="scoreYou">0</b></span>
+            <span class="ps-vs">×</span>
+            <span class="ps cpu"><b id="scoreCpu">0</b> <span data-i18n="pong_cpu">MÁQUINA</span></span>
+          </div>
+          <canvas id="pongCanvas" width="900" height="500" data-i18n-aria-label="pong_canvas_aria" aria-label="Jogo de Pong"></canvas>
+          <div class="pong-overlay" id="pongOverlay">
+            <button class="pong-start" id="pongStart" data-i18n="pong_start" data-scramble="► INICIAR">► INICIAR</button>
+            <p class="pong-hint" data-i18n="pong_hint">arraste a barra ⟵ &nbsp;·&nbsp; ↑ ↓ &nbsp;·&nbsp; toque</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJETOS ===== -->
+    <section class="section projetos" id="projetos" data-index="05">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2 class="sec-title" data-i18n="sec_proj" data-scramble="coisas_que_construí">coisas_que_construí</h2>
+      </div>
+      <p class="sec-lead" data-i18n="proj_lead">recortes do github. de API em Go a Flappy Bird rodando num relógio de 8-bits.</p>
+
+      <div class="proj-list" id="projList">
+        <a class="proj" href="https://github.com/gecclissi/Energi2.0" target="_blank" rel="noopener">
+          <span class="proj-idx">/01</span>
+          <span class="proj-name">Energi 2.0</span>
+          <span class="proj-desc" data-i18n="proj1_desc">app de monitoramento de energia — React + Firebase, Redux, checkout e dashboards.</span>
+          <span class="proj-tags">React · Firebase · Redux</span>
+        </a>
+        <a class="proj" href="https://github.com/gecclissi/DB_GO_GAMES" target="_blank" rel="noopener">
+          <span class="proj-idx">/02</span>
+          <span class="proj-name">DB_GO_GAMES</span>
+          <span class="proj-desc" data-i18n="proj2_desc">API em Golang com Postgres containerizado. docker up, make run, go run — e voa.</span>
+          <span class="proj-tags">Go · PostgreSQL · Docker</span>
+        </a>
+        <a class="proj" href="https://github.com/gecclissi/Fox_Game-3D-Unity" target="_blank" rel="noopener">
+          <span class="proj-idx">/03</span>
+          <span class="proj-name">Fox Game 3D</span>
+          <span class="proj-desc" data-i18n="proj3_desc">jogo 3D feito na Unity. herança direta da faculdade de jogos digitais.</span>
+          <span class="proj-tags">Unity · C# · 3D</span>
+        </a>
+        <a class="proj" href="https://github.com/gecclissi/flappy_bird_test_Godot" target="_blank" rel="noopener">
+          <span class="proj-idx">/04</span>
+          <span class="proj-name">Flappy (Godot)</span>
+          <span class="proj-desc" data-i18n="proj4_desc">clone de Flappy Bird em GDScript pra domar a engine Godot.</span>
+          <span class="proj-tags">Godot · GDScript</span>
+        </a>
+        <a class="proj" href="https://github.com/gecclissi/vmupro-Flappy-VMU" target="_blank" rel="noopener">
+          <span class="proj-idx">/05</span>
+          <span class="proj-name">Flappy VMU</span>
+          <span class="proj-desc" data-i18n="proj5_desc">Flappy Bird portado pro VMUPro em 8-bits. sim, no memory card do Dreamcast.</span>
+          <span class="proj-tags">Lua · 8-bit · embedded</span>
+        </a>
+        <a class="proj" href="https://github.com/gecclissi/gerador_qrcode" target="_blank" rel="noopener">
+          <span class="proj-idx">/06</span>
+          <span class="proj-name">Gerador de QR Code</span>
+          <span class="proj-desc" data-i18n="proj6_desc">utilitário em Python pra cuspir QR codes rapidinho.</span>
+          <span class="proj-tags">Python</span>
+        </a>
+        <a class="proj proj-all" href="https://github.com/gecclissi?tab=repositories" target="_blank" rel="noopener">
+          <span class="proj-idx">/++</span>
+          <span class="proj-name" data-i18n="proj_all_name">ver tudo no GitHub →</span>
+          <span class="proj-desc" data-i18n="proj_all_desc">calculadora, jogo da velha, tradutor de PDF, VMUPro calc e mais.</span>
+          <span class="proj-tags">@gecclissi</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== FORMAÇÃO ===== -->
+    <section class="section formacao" id="formacao" data-index="06">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <h2 class="sec-title" data-i18n="sec_form" data-scramble="de_onde_veio">de_onde_veio</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu">
+          <span class="edu-when">2025</span>
+          <h3 data-i18n="edu1_h">Pós-graduação · Análise e Desenvolvimento de Sistemas</h3>
+          <p data-i18n="edu1_p">Anhanguera — foco em arquitetura e engenharia de software.</p>
+        </div>
+        <div class="edu">
+          <span class="edu-when">2021 — 2022</span>
+          <h3 data-i18n="edu2_h">Graduação · Jogos Digitais</h3>
+          <p data-i18n="edu2_p">Cruzeiro do Sul — onde a mentalidade de "quebrar e iterar" começou.</p>
+        </div>
+        <div class="edu">
+          <span class="edu-when">2021 — 2022</span>
+          <h3 data-i18n="edu3_h">Técnico · Informática</h3>
+          <p data-i18n="edu3_p">FIEC — Git, GitHub e a base de tudo.</p>
+        </div>
+        <div class="edu">
+          <span class="edu-when">2018</span>
+          <h3 data-i18n="edu4_h">Inglês Intermediário</h3>
+          <p data-i18n="edu4_p">UPTIME — certificação de idioma.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTATO ===== -->
+    <section class="section contato" id="contato" data-index="07">
+      <div class="sec-head">
+        <span class="sec-num">07</span>
+        <h2 class="sec-title" data-i18n="sec_contato" data-scramble="fala_comigo">fala_comigo</h2>
+      </div>
+      <p class="contato-lead" data-i18n="contato_lead">tem um problema que dizem ser impossível? é o meu tipo favorito.</p>
+      <div class="contato-links">
+        <a href="mailto:gabriel.m.ecclissi@gmail.com" class="c-link" data-scramble="e-mail"><span class="c-k" data-i18n="c_email">e-mail</span><span class="c-v">gabriel.m.ecclissi@gmail.com</span></a>
+        <a href="https://github.com/gecclissi" target="_blank" rel="noopener" class="c-link" data-scramble="github"><span class="c-k">github</span><span class="c-v">@gecclissi</span></a>
+        <a href="https://www.linkedin.com/in/gabriel-ecclissi/" target="_blank" rel="noopener" class="c-link" data-scramble="linkedin"><span class="c-k">linkedin</span><span class="c-v">/in/gabriel-ecclissi</span></a>
+        <a href="https://linklist.bio/GECCLISSI" target="_blank" rel="noopener" class="c-link" data-scramble="links"><span class="c-k" data-i18n="c_links">links</span><span class="c-v">linklist.bio/GECCLISSI</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-big glitch" data-text="ECCLISSI">ECCLISSI</div>
+    <div class="footer-meta">
+      <span>© <span id="year"></span> Gabriel Ecclissi · Indaiatuba/SP</span>
+      <span><span data-i18n="footer_made">feito à mão em HTML/CSS/JS · sem framework · </span><button class="reset-deform" id="resetDeform" data-i18n="footer_reset">re-alinhar realidade</button></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
