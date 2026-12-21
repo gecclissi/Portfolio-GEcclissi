@@ -12,14 +12,14 @@ const COLORS = ["#ff2bd6", "#2bf0ff", "#ffe14a", "#5dff7a", "#ff8c42", "#c77dff"
 const UI = {
   pt: {
     sub: "clique ou aperte ENTER", skip: "pular intro",
-    ready: "APERTE ESPAÇO OU TOQUE PARA COMEÇAR", how: "pule os carros · colete moedas · cada bandeira é um checkpoint",
+    ready: "APERTE ESPAÇO OU TOQUE PARA COMEÇAR", how: "pule os carros · colete moedas · cada bandeira é um checkpoint", howTitle: "COMO JOGAR", s1: "PULE os carros: ESPAÇO, ↑ ou toque na tela", s2: "PEGUE as moedas no caminho", s3: "Em cada BANDEIRA o jogo pausa e mostra uma parte do meu currículo", play: "▶ JOGAR", autoBtn: "⚡ AUTOMÁTICO", autoTip: "o gato pula sozinho, você só lê",
     cp: "CHECKPOINT", go: "CONTINUAR ▶", over: "GAME OVER", cont: "CONTINUAR DO CHECKPOINT", menu: "MENU",
     clear: "GAME CLEAR", again: "JOGAR DE NOVO", read: "LER", close: "FECHAR", score: "PONTOS", street: "VER RUA 3D",
     hint: "ESPAÇO / ↑ / TOQUE = PULAR"
   },
   en: {
     sub: "click or press ENTER", skip: "skip intro",
-    ready: "PRESS SPACE OR TAP TO START", how: "jump the cars · collect coins · each flag is a checkpoint",
+    ready: "PRESS SPACE OR TAP TO START", how: "jump the cars · collect coins · each flag is a checkpoint", howTitle: "HOW TO PLAY", s1: "JUMP the cars: SPACE, ↑ or tap the screen", s2: "GRAB the coins on the way", s3: "At each FLAG the game pauses and shows a part of my resume", play: "▶ PLAY", autoBtn: "⚡ AUTOMATIC", autoTip: "the cat jumps by itself, you just read",
     cp: "CHECKPOINT", go: "CONTINUE ▶", over: "GAME OVER", cont: "CONTINUE FROM CHECKPOINT", menu: "MENU",
     clear: "GAME CLEAR", again: "PLAY AGAIN", read: "READ", close: "CLOSE", score: "SCORE", street: "SEE 3D STREET",
     hint: "SPACE / ↑ / TAP = JUMP"
@@ -69,7 +69,21 @@ function hideOverlay() { overlay.className = "overlay"; overlay.innerHTML = ""; 
 
 function readyScreen() {
   state = "ready";
-  showOverlay(`<div class="msg"><p class="blink">${ui().ready}</p><p class="small">${ui().how}</p><p class="small dim">${ui().hint}</p></div>`);
+  showOverlay(`<div class="msg"><h2>${ui().howTitle}</h2>
+    <ol class="steps"><li>${ui().s1}</li><li>${ui().s2}</li><li>${ui().s3}</li></ol>
+    <div class="btns"><button class="go" id="playBtn">${ui().play}</button>
+    <button class="go alt" id="autoPlay">${ui().autoBtn}<small>${ui().autoTip}</small></button></div>
+    <p class="small dim">${ui().hint}</p></div>`);
+  $("#playBtn").addEventListener("click", () => { setAuto(false); startRun(); });
+  $("#autoPlay").addEventListener("click", () => { setAuto(true); startRun(); });
+  $("#playBtn").focus({ preventScroll: true });
+}
+let auto = false;
+function setAuto(on) {
+  auto = on;
+  const b = $("#autoBtn");
+  b.setAttribute("aria-pressed", String(on));
+  b.textContent = on ? "AUTO ON" : "AUTO";
 }
 function cpScreen(i) {
   const s = sections[i];
@@ -201,10 +215,15 @@ function update(dt) {
     for (const o of obstacles) o.x -= (v + o.extra) * dt;
     for (let i = obstacles.length - 1; i >= 0; i--) if (obstacles[i].x < -70) obstacles.splice(i, 1);
     for (let i = coins.length - 1; i >= 0; i--) if (!obstacles.includes(coins[i].o) || coins[i].got) coins.splice(i, 1);
+    // modo automático: o gato pula sozinho
+    if (auto && jumpY <= 0.01) {
+      const near = obstacles.find((o) => { const gap = o.x - (catX() + 14); return gap > 12 && gap < 34; });
+      if (near) jump();
+    }
     // colisão
     const cx = catX() + 2, cw = 12;
     for (const o of obstacles) {
-      if (cx + cw > o.x + 1 && cx < o.x + o.w - 1 && jumpY < o.h - 2 && invuln <= 0) {
+      if (cx + cw > o.x + 1 && cx < o.x + o.w - 1 && jumpY < o.h - 2 && invuln <= 0 && !auto) {
         lives--; invuln = 1.4; shake = 0.28; beep(110, 0.22, "sawtooth", 0.08); hud();
         popups.push({ x: cx, y: ground - 24, t: 0, s: "-♥" });
         if (lives <= 0) { state = "over"; overScreen(); }
@@ -381,7 +400,7 @@ addEventListener("keydown", (e) => {
   }
 });
 $("#game").addEventListener("pointerdown", (e) => { e.preventDefault(); action(); });
-overlay.addEventListener("pointerdown", (e) => { if (state === "ready" && !e.target.closest("a")) { e.preventDefault(); action(); } });
+overlay.addEventListener("pointerdown", (e) => { if (state === "ready" && !e.target.closest("a, button, .msg")) { e.preventDefault(); action(); } });
 
 /* ---------- intro, idioma, leitura ---------- */
 function startAttract() {
@@ -391,6 +410,7 @@ $("#coin").addEventListener("click", startAttract);
 $("#skip").addEventListener("click", (e) => { e.preventDefault(); startAttract(); });
 if (sessionStorage.getItem("arcadeStarted") || new URLSearchParams(location.search).has("skip")) $("#attract").classList.add("gone");
 
+$("#autoBtn").addEventListener("click", (e) => { setAuto(!auto); e.currentTarget.blur(); });
 $("#snd").addEventListener("click", (e) => {
   soundOn = !soundOn;
   e.currentTarget.setAttribute("aria-pressed", String(soundOn));

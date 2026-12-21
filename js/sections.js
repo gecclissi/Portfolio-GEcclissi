@@ -1,5 +1,5 @@
 // Seções em HTML usadas pelas versões retrô e moderna (o estilo vem do CSS de cada página).
-import { SKILLS, PROMOS, REPOS, CONTACT } from "./content.js";
+import { SKILLS, REPOS, CONTACT } from "./content.js";
 
 export function buildSections(t) {
   const s = t.sections;
@@ -19,10 +19,6 @@ export function buildSections(t) {
       id: "work", title: s.work,
       html: `<div class="jobs">${t.jobs.map((j) => `<article class="job"><div class="when">${j.when}</div><h3>${j.title}</h3>
         <p class="co">${j.co} <em>${j.tag}</em></p><p>${j.desc}</p><p class="tags">${j.stack}</p></article>`).join("")}</div>`
-    },
-    {
-      id: "promo", title: s.promo,
-      html: `<p>${t.promoLead}</p><div class="promos">${PROMOS.map((p) => `<span style="--c:${p.color}">${p.name}</span>`).join("")}</div><p class="note">${t.promoNote}</p>`
     },
     {
       id: "repos", title: s.repos,

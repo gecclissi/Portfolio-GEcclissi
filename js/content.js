@@ -44,10 +44,42 @@ export const REPOS = [
   { name: "MineQuest", url: "https://github.com/gecclissi/Update-QuestCraft-Minequest-V26.2", tags: "Java · VR · Meta Quest" },
   { name: "MidGuitar", url: "https://github.com/gecclissi/MidGuitar", tags: "Python · MIDI · Rock Band" },
   { name: "Portfolio GEcclissi", url: "https://github.com/gecclissi/Portfolio-GEcclissi", tags: "JavaScript · Three.js · Canvas" },
-  { name: "Use Your Words PT-BR", url: "https://github.com/gecclissi/Use-Your-Words-PTBR", tags: "Localization · PT-BR" },
-  { name: "Fox Game 3D", url: "https://github.com/gecclissi/Fox_Game-3D-Unity", tags: "Unity · C# · 3D" },
-  { name: "Site Fabian Rodrigues", url: "https://github.com/gecclissi/-Fabian-Rodrigues", tags: "HTML · SEO · GitHub Pages" }
+  { name: "Fox Game 3D", url: "https://github.com/gecclissi/Fox_Game-3D-Unity", tags: "Unity · C# · 3D" }
 ];
+
+/* Resumo para recrutadores (aparece no menu e como painel em todas as versões) */
+export const SUMMARY = {
+  pt: {
+    title: "Em 30 segundos",
+    lead: "Desenvolvedor Full Stack com mais de 5 anos de estrada. Transformo problema de cliente em sistema em produção, do banco de dados à interface.",
+    facts: [["Local", "Indaiatuba · SP · híbrido ou remoto"], ["Status", "buscando emprego"], ["Idiomas", "Português, inglês intermediário, espanhol"]],
+    stackTitle: "Stack principal",
+    stack: ["NodeJS", "C# / .NET", "ReactJS", "NextJS", "TypeScript", "Java / Spring", "Python", "PostgreSQL", "AWS", "Docker"],
+    hiTitle: "O que já entreguei",
+    highlights: [
+      ["2026 — atual · Ebravo Consultoria", "Plataforma de Gestão Eletrônica da Informação (GED/ECM) feita do zero para digitalizar e orquestrar fluxos de documentos. Arquitetura, APIs e equipe de 3 em Scrum."],
+      ["2025 — 2026 · Techfilter", "Projeto Ecosys, IoT para lagos e aquários: app Flutter, dashboards em tempo real via WebSocket, 3D no navegador, CI/CD na AWS, 2FA, biometria e controle de acesso por perfil."],
+      ["2022 — 2025 · Lumminy", "Plataforma de campanhas gamificadas em produção para grandes marcas e um MVP de IoT para monitorar linha de produção em tempo real."]
+    ],
+    edu: "Pós em Análise e Desenvolvimento de Sistemas (Anhanguera) · Graduação em Jogos Digitais · Técnico em Informática",
+    cta: "Entendi, ver o portfólio", open: "Resumo", mail: "Falar comigo", links: "linkedin · github"
+  },
+  en: {
+    title: "In 30 seconds",
+    lead: "Full Stack developer with 5+ years on the road. I turn client problems into systems in production, from the database to the interface.",
+    facts: [["Location", "Indaiatuba · SP · hybrid or remote"], ["Status", "looking for a job"], ["Languages", "Portuguese, intermediate English, Spanish"]],
+    stackTitle: "Main stack",
+    stack: ["NodeJS", "C# / .NET", "ReactJS", "NextJS", "TypeScript", "Java / Spring", "Python", "PostgreSQL", "AWS", "Docker"],
+    hiTitle: "What I've delivered",
+    highlights: [
+      ["2026 — present · Ebravo Consultoria", "Electronic document management platform (ECM) built from scratch to digitize and orchestrate document workflows. Architecture, APIs and a team of 3 in Scrum."],
+      ["2025 — 2026 · Techfilter", "Ecosys project, IoT for ponds and aquariums: Flutter app, real-time dashboards over WebSocket, 3D in the browser, CI/CD on AWS, 2FA, biometrics and role-based access."],
+      ["2022 — 2025 · Lumminy", "Gamified campaign platform running in production for large brands, plus an IoT MVP to monitor a production line in real time."]
+    ],
+    edu: "Postgraduate in Systems Analysis and Development (Anhanguera) · Bachelor in Digital Games · Technical in Computing",
+    cta: "Got it, show the portfolio", open: "Summary", mail: "Talk to me", links: "linkedin · github"
+  }
+};
 
 export const T = {
   pt: {
@@ -82,14 +114,12 @@ export const T = {
     ],
     promoLead: "Campanhas de verdade que rodaram na plataforma que ajudei a construir: raspadinha, número da sorte, quiz, sorteio. Tudo no ar, em produção.",
     promoNote: "Marcas dos clientes das campanhas. Logos não reproduzidos.",
-    reposLead: "Recortes do GitHub: VR no Meta Quest, ferramenta MIDI para Rock Band, jogo em Unity, tradução de jogo e sites.",
+    reposLead: "Alguns projetos meus no GitHub: VR, uma ferramenta MIDI, um jogo em Unity e este portfólio.",
     reposDesc: [
       "Minecraft Java moderno em VR standalone no Meta Quest, projeto da comunidade construído sobre QuestCraft, Pojlib e Vivecraft.",
       "Estúdio MIDI que transforma guitarras e outros instrumentos de Rock Band e Guitar Hero em controladores MIDI para PC.",
       "Este portfólio: quatro versões (rua 3D com um gato, fliperama jogável, realidade aumentada e desconstruído) em HTML, CSS e JS, com Three.js.",
-      "Tradução para português do Brasil do jogo Use Your Words: textos, menus e vídeos.",
-      "Jogo 3D feito na Unity, com documento de game design (GDD). Herança direta da faculdade de jogos digitais.",
-      "Site de um mágico ilusionista: página única com foco em SEO (sitemap, robots e meta tags), publicada no GitHub Pages."
+      "Jogo 3D feito na Unity, com documento de game design (GDD). Herança direta da faculdade de jogos digitais."
     ],
     reposAll: "Ver tudo no GitHub",
     edu: [
@@ -133,14 +163,12 @@ export const T = {
     ],
     promoLead: "Real campaigns that ran on the platform I helped build: scratch cards, lucky numbers, quizzes, raffles. All live, in production.",
     promoNote: "Client brands of the campaigns. Logos not reproduced.",
-    reposLead: "GitHub highlights: VR on the Meta Quest, a MIDI tool for Rock Band, a Unity game, a game translation and websites.",
+    reposLead: "A few of my projects on GitHub: VR, a MIDI tool, a Unity game and this portfolio.",
     reposDesc: [
       "Modern Minecraft Java Edition in standalone VR on the Meta Quest, a community project built on QuestCraft, Pojlib and Vivecraft.",
       "MIDI studio that turns Rock Band and Guitar Hero guitars and instruments into MIDI controllers for PC.",
       "This portfolio: four versions (3D street with a cat, playable arcade, augmented-reality look and deconstructed) in HTML, CSS and JS, with Three.js.",
-      "Brazilian Portuguese translation of the game Use Your Words: texts, menus and videos.",
-      "3D game made in Unity, with a game design document (GDD). Direct heritage of the digital games degree.",
-      "Website for a stage magician: single page focused on SEO (sitemap, robots and meta tags), published on GitHub Pages."
+      "3D game made in Unity, with a game design document (GDD). Direct heritage of the digital games degree."
     ],
     reposAll: "See everything on GitHub",
     edu: [

@@ -1,4 +1,5 @@
-import { getLang, setLang } from "./content.js";
+import { getLang, setLang, SUMMARY } from "./content.js";
+import { renderSummary } from "./summary.js";
 
 const TXT = {
   pt: {
@@ -33,7 +34,9 @@ function render() {
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
   document.getElementById("kicker").textContent = t.kicker;
   document.getElementById("lead").textContent = t.lead;
-  document.getElementById("pick").textContent = "↓ " + t.pick;
+  document.getElementById("pick2").textContent = "↓ " + t.pick;
+  const sum = document.getElementById("summary");
+  sum.innerHTML = `<p class="sum-kicker">${SUMMARY[lang].title}</p>`; const body = document.createElement("div"); sum.appendChild(body); renderSummary(body, lang);
   document.getElementById("cards").innerHTML = t.cards
     .map((c, i) => `<a class="card" href="${c.href}" style="--i:${i}">
       <span class="shot"><img src="${c.img}" alt="" loading="${i < 2 ? "eager" : "lazy"}" /></span>

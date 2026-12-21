@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="css/decon-cat.css" />
   <link rel="stylesheet" href="css/decon-theme.css" />
   <link rel="stylesheet" href="css/decon-play.css" />
+  <link rel="stylesheet" href="css/summary.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='monospace'>⌬</text></svg>" />
 </head>
 <body data-deform="0">
@@ -49,7 +50,6 @@
       <li><a href="#sobre" data-i18n="nav_sobre" data-scramble="sobre">sobre</a></li>
       <li><a href="#stack" data-i18n="nav_arsenal" data-scramble="arsenal">arsenal</a></li>
       <li><a href="#trajetoria" data-i18n="nav_trabalho" data-scramble="trabalho">trabalho</a></li>
-      <li><a href="#promocoes" data-i18n="nav_promocoes" data-scramble="promoções">promoções</a></li>
       <li><a href="#pong" data-i18n="nav_jogo" data-scramble="jogo">jogo</a></li>
       <li><a href="#projetos" data-i18n="nav_repos" data-scramble="repos">repos</a></li>
       <li><a href="#contato" data-i18n="nav_contato" data-scramble="contato">contato</a></li>
@@ -223,8 +223,8 @@
           <h3 class="job-title" data-i18n="job_software">Desenvolvedor de Software</h3>
           <div class="job-co">Lumminy Ltda <span class="job-tag" data-i18n="tag_remote">remoto</span></div>
           <p class="job-desc" data-i18n="job3_desc" data-i18n-html>
-            Onde nasceu a <strong>Máquina de Promoções</strong> &mdash; a plataforma de campanhas
-            gamificadas e landing pages chamativas que virou <a href="#promocoes" class="inline-link">as promoções aqui embaixo ↓</a>.
+            Onde nasceu a <strong>Máquina de Promoções</strong> &mdash; plataforma de campanhas
+            gamificadas e landing pages que rodou campanhas reais em produção.
             Também toquei o <strong>Tramar</strong>, MVP de IoT pra monitorar linha de produção em tempo real.
           </p>
           <ul class="job-stack">
@@ -235,35 +235,10 @@
       </div>
     </section>
 
-    <!-- ===== PROMOÇÕES ===== -->
-    <section class="section promocoes" id="promocoes" data-index="03">
+    <!-- ===== PONG ===== -->
+    <section class="section pong-sec" id="pong" data-index="03">
       <div class="sec-head">
         <span class="sec-num">03</span>
-        <h2 class="sec-title" data-i18n="sec_promo" data-scramble="a_máquina_de_promoções">a_máquina_de_promoções</h2>
-      </div>
-      <p class="sec-lead" data-i18n="promo_lead" data-i18n-html>
-        campanhas premiadas de verdade que rodaram na plataforma que ajudei a construir.
-        raspadinha, número da sorte, quiz, sorteio &mdash; tudo no ar, em produção.
-        <b>passe o mouse / toque pra raspar.</b>
-      </p>
-
-      <div class="promo-grid" id="promoGrid">
-        <div class="promo-card" style="--c:#e8c547"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k1">promoção</span><span class="promo-name">MINGAU PREMIADO</span><span class="promo-prize" data-i18n="promo_p1">barras de ouro + PicPay</span></div></div>
-        <div class="promo-card" style="--c:#ff5470"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k2">sorteio</span><span class="promo-name">ZÉ BRASIL</span><span class="promo-prize" data-i18n="promo_p2">R$ 1 milhão · 28 carros 0km</span></div></div>
-        <div class="promo-card" style="--c:#4ea8de"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k3">rádio</span><span class="promo-name">BAND FM</span><span class="promo-prize" data-i18n="promo_p3">carro zero km</span></div></div>
-        <div class="promo-card" style="--c:#ff8c42"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k4">super bowl</span><span class="promo-name">PIZZA HUT</span><span class="promo-prize" data-i18n="promo_p4">dá um hut no super bowl</span></div></div>
-        <div class="promo-card" style="--c:#c77dff"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k5">volta às aulas</span><span class="promo-name">TRIS</span><span class="promo-prize" data-i18n="promo_p5">volta às aulas premiado</span></div></div>
-        <div class="promo-card" style="--c:#06d6a0"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k6">25 anos</span><span class="promo-name">LOJAS REDE</span><span class="promo-prize" data-i18n="promo_p6">+festa +prêmios +chances</span></div></div>
-        <div class="promo-card" style="--c:#adb5bd"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k7">bem-estar</span><span class="promo-name">MENOALIV</span><span class="promo-prize" data-i18n="promo_p7">amor que faz história</span></div></div>
-        <div class="promo-card" style="--c:#ff70a6"><div class="promo-scratch"></div><div class="promo-body"><span class="promo-kicker" data-i18n="promo_k8">beauty fair</span><span class="promo-name">ANYLOVY</span><span class="promo-prize" data-i18n="promo_p8">feira internacional de beleza</span></div></div>
-      </div>
-      <p class="promo-note" data-i18n="promo_note">* marcas dos clientes das campanhas. logos não reproduzidos — só a vibe do que foi ao ar.</p>
-    </section>
-
-    <!-- ===== PONG ===== -->
-    <section class="section pong-sec" id="pong" data-index="04">
-      <div class="sec-head">
-        <span class="sec-num">04</span>
         <h2 class="sec-title" data-i18n="sec_pong" data-scramble="zona_de_jogo">zona_de_jogo</h2>
       </div>
       <p class="sec-lead" data-i18n="pong_lead" data-i18n-html>
@@ -296,9 +271,9 @@
     </section>
 
     <!-- ===== PROJETOS ===== -->
-    <section class="section projetos" id="projetos" data-index="05">
+    <section class="section projetos" id="projetos" data-index="04">
       <div class="sec-head">
-        <span class="sec-num">05</span>
+        <span class="sec-num">04</span>
         <h2 class="sec-title" data-i18n="sec_proj" data-scramble="coisas_que_construí">coisas_que_construí</h2>
       </div>
       <p class="sec-lead" data-i18n="proj_lead">recortes do github. de API em Go a Flappy Bird rodando num relógio de 8-bits.</p>
@@ -322,23 +297,11 @@
           <span class="proj-desc" data-i18n="proj3_desc"></span>
           <span class="proj-tags">JavaScript · Three.js · Canvas</span>
         </a>
-        <a class="proj" href="https://github.com/gecclissi/Use-Your-Words-PTBR" target="_blank" rel="noopener">
-          <span class="proj-idx">/04</span>
-          <span class="proj-name">Use Your Words PT-BR</span>
-          <span class="proj-desc" data-i18n="proj4_desc"></span>
-          <span class="proj-tags">Localization · PT-BR</span>
-        </a>
         <a class="proj" href="https://github.com/gecclissi/Fox_Game-3D-Unity" target="_blank" rel="noopener">
-          <span class="proj-idx">/05</span>
+          <span class="proj-idx">/04</span>
           <span class="proj-name">Fox Game 3D</span>
           <span class="proj-desc" data-i18n="proj5_desc"></span>
           <span class="proj-tags">Unity · C# · 3D</span>
-        </a>
-        <a class="proj" href="https://github.com/gecclissi/-Fabian-Rodrigues" target="_blank" rel="noopener">
-          <span class="proj-idx">/06</span>
-          <span class="proj-name">Site Fabian Rodrigues</span>
-          <span class="proj-desc" data-i18n="proj6_desc"></span>
-          <span class="proj-tags">HTML · SEO · GitHub Pages</span>
         </a>
         <a class="proj proj-all" href="https://github.com/gecclissi?tab=repositories" target="_blank" rel="noopener">
           <span class="proj-idx">/++</span>
@@ -350,9 +313,9 @@
     </section>
 
     <!-- ===== FORMAÇÃO ===== -->
-    <section class="section formacao" id="formacao" data-index="06">
+    <section class="section formacao" id="formacao" data-index="05">
       <div class="sec-head">
-        <span class="sec-num">06</span>
+        <span class="sec-num">05</span>
         <h2 class="sec-title" data-i18n="sec_form" data-scramble="de_onde_veio">de_onde_veio</h2>
       </div>
       <div class="edu-grid">
@@ -380,9 +343,9 @@
     </section>
 
     <!-- ===== CONTATO ===== -->
-    <section class="section contato" id="contato" data-index="07">
+    <section class="section contato" id="contato" data-index="06">
       <div class="sec-head">
-        <span class="sec-num">07</span>
+        <span class="sec-num">06</span>
         <h2 class="sec-title" data-i18n="sec_contato" data-scramble="fala_comigo">fala_comigo</h2>
       </div>
       <p class="contato-lead" data-i18n="contato_lead">tem um problema que dizem ser impossível? é o meu tipo favorito.</p>
@@ -406,5 +369,6 @@
   <script src="script.js"></script>
   <script src="js/decon-cat.js"></script>
   <script src="js/decon-play.js"></script>
+  <script type="module" src="js/summary.js"></script>
 </body>
 </html>

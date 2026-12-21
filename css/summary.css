@@ -1,0 +1,33 @@
+/* Resumo para recrutadores: usado no menu (inline) e como painel nas versões */
+.sum-btn { font: 700 12px "Segoe UI", system-ui, sans-serif; color: #1b1020; background: #ffb454; border: 2px solid #1b1020; border-radius: 999px; padding: .32rem .8rem; cursor: pointer; box-shadow: 2px 2px 0 #1b1020; white-space: nowrap; }
+.sum-btn:hover, .sum-btn:focus-visible { background: #fff3c4; outline: none; }
+.sum-btn.float { position: fixed; z-index: 60; right: 14px; top: 64px; }
+
+.sum-modal { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 14px; background: rgba(8, 6, 18, .78); backdrop-filter: blur(4px); overflow: auto; }
+.sum-modal[hidden] { display: none; }
+html.sum-open, html.sum-open body { overflow: hidden !important; }
+.sum-box { position: relative; width: min(100%, 760px); max-height: calc(100vh - 28px); overflow: auto; background: #14111f; color: #f5efe6; border: 3px solid #ffb454; border-radius: 18px; box-shadow: 8px 8px 0 #000; padding: 1.6rem 1.6rem 1.4rem; font-family: "Segoe UI", system-ui, sans-serif; font-weight: 400; line-height: 1.5; font-size: 15px; cursor: auto; }
+.sum-box * { cursor: auto; }
+.sum-box h2 { margin: .1rem 0 .8rem; font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.1; font-family: inherit; font-weight: 800; letter-spacing: -.01em; text-transform: none; color: #fff; -webkit-text-stroke: 0; text-shadow: none; }
+.sum-kicker { margin: 0; font: 700 11px ui-monospace, Consolas, monospace; letter-spacing: .3em; text-transform: uppercase; color: #ffb454; }
+.sum-x { position: absolute; top: 10px; right: 12px; background: none; border: 0; color: #cfc8dc; font-size: 20px; cursor: pointer; padding: 4px 8px; }
+.sum-x:hover { color: #fff; }
+.sum-lead { margin: 0 0 .9rem; font-size: 1.12em; color: #fff; }
+.sum-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .5rem; margin: 0 0 1rem; }
+.sum-facts div { background: #ffffff10; border: 1px solid #ffffff22; border-radius: 10px; padding: .5rem .7rem; }
+.sum-facts dt { font: 700 10px ui-monospace, Consolas, monospace; letter-spacing: .18em; text-transform: uppercase; color: #ffb454; }
+.sum-facts dd { margin: .1rem 0 0; font-weight: 600; }
+.sum-box h3, .sum-inline h3 { margin: 1rem 0 .4rem; font: 700 11px ui-monospace, Consolas, monospace; letter-spacing: .22em; text-transform: uppercase; color: #7ad2c0; }
+.sum-stack { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; }
+.sum-stack li { padding: .22rem .65rem; border-radius: 999px; background: #7ad2c01c; border: 1px solid #7ad2c066; color: #d6fff6; font-size: .9em; font-weight: 600; }
+.sum-hi { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.sum-hi li { display: grid; gap: .1rem; padding: .6rem .8rem; border-left: 3px solid #ffb454; background: #ffffff0a; border-radius: 0 10px 10px 0; }
+.sum-hi b { color: #fff; } .sum-hi span { color: #d9d3e6; font-size: .95em; }
+.sum-edu { margin: .9rem 0 0; color: #b5aec6; font-size: .9em; }
+.sum-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.sum-links a { text-decoration: none; color: #f5efe6; border: 1px solid #ffffff44; border-radius: 10px; padding: .45rem .8rem; font-weight: 600; font-size: .92em; }
+.sum-links a.primary { background: #ffb454; color: #1b1020; border-color: #ffb454; }
+.sum-links a:hover, .sum-links a:focus-visible { background: #fff3c4; color: #1b1020; outline: none; }
+.sum-cta { margin-top: 1.2rem; width: 100%; padding: .85rem 1rem; font: 800 1rem "Segoe UI", system-ui, sans-serif; background: #7ad2c0; color: #10201c; border: 3px solid #000; border-radius: 12px; box-shadow: 4px 4px 0 #000; cursor: pointer; }
+.sum-cta:hover, .sum-cta:focus-visible { background: #b7f2e6; outline: none; }
+@media (max-width: 560px) { .sum-box { padding: 1.2rem 1rem 1rem; font-size: 14px; } }

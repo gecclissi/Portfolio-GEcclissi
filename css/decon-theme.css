@@ -29,17 +29,21 @@
 body {
   font-weight: 500;
   background-color: var(--sun);
+  background-image: none;
+  transition: none;
+}
+/* bolinhas numa camada fixa própria: não repinta a cada rolagem (antes: background-attachment fixed) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background-image:
     radial-gradient(circle at 25% 25%, var(--red) 0 9px, transparent 10px),
     radial-gradient(circle at 75% 75%, var(--pink) 0 7px, transparent 8px);
   background-size: 64px 64px;
-  background-attachment: fixed;
-  transition: none;
 }
 ::selection { background: var(--ink); color: var(--sun); }
 mark { background: var(--red); color: #fff; padding: 0 .2em; border-radius: 4px; }
 em { color: var(--red); }
-.grain { opacity: .05; mix-blend-mode: multiply; }
+.grain { display: none; } /* filtro SVG animado em tela cheia era o item mais pesado */
 
 /* cursor e HUD */
 .cursor { border-color: var(--ink); mix-blend-mode: normal; border-width: 3px; }
@@ -65,8 +69,8 @@ em { color: var(--red); }
 
 /* hero: raios de sol + título em 3D de gibi */
 .hero { background: transparent; padding-top: 96px; padding-bottom: 70px; }
-.hero::before { content: ""; position: absolute; inset: -60%; z-index: -2; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .45) 0 8deg, transparent 8deg 16deg); animation: rays 60s linear infinite; }
-@keyframes rays { to { transform: rotate(360deg); } }
+.hero::before { content: ""; position: absolute; inset: -60%; z-index: -2; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .45) 0 8deg, transparent 8deg 16deg); }
+
 .hero-title { font-weight: 400; letter-spacing: .02em; line-height: .86; font-size: clamp(56px, min(15vw, 24vh), 260px); }
 .hero-title .line-a { color: #fff; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 8px 8px 0 var(--ink); }
 .hero-title .line-b { color: var(--red); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 10px 10px 0 var(--ink); }
@@ -197,7 +201,7 @@ em { color: var(--red); }
 /* modo destruir: tudo mais colorido e inclinado */
 body.destroyed { background-size: 40px 40px; }
 body.destroyed .section { transform: rotate(calc((var(--r, .5) - .5) * 3deg)) skewY(-1.5deg); }
-body.destroyed .hero::before { animation-duration: 6s; }
+
 
 /* extras do gato/quebra no tema novo */
 .crack { stroke: var(--ink); stroke-width: 2.4; filter: none; }
@@ -213,7 +217,11 @@ body.destroyed .hero::before { animation-duration: 6s; }
 .walker svg { filter: drop-shadow(0 6px 0 rgba(27, 16, 48, .35)); }
 
 @media (max-width: 760px) { .section { margin: 22px 8px; box-shadow: 6px 6px 0 var(--ink); } .job::after { left: -34px !important; } }
-@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } .section:nth-of-type(odd), .section:nth-of-type(even) { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .section:nth-of-type(odd), .section:nth-of-type(even) { transform: none; } }
 
 /* leitura: a fonte manuscrita é pequena, então sobe um pouco os rótulos */
 .skill-name { font-size: 17px; } .skill-yrs { font-size: 14px; } .c-k { font-size: 15px; letter-spacing: .12em; } .traits li, .job-stack li, .proj-tags, .edu-when, .promo-kicker { font-size: 14px; } .card-row { font-size: 16px; } .sec-lead { font-size: clamp(16px, 1.9vw, 20px); } .nav-links a { font-size: 16px; } .hud { font-size: 12px; }
+
+/* desempenho: sem desfoque de fundo nem camadas extras */
+.pong-overlay { backdrop-filter: none; }
+.hero::before { inset: 0; }

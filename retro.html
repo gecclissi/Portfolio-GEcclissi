@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/retro.css" />
+  <link rel="stylesheet" href="css/summary.css" />
 </head>
 <body>
   <div id="attract" class="attract" role="dialog" aria-label="Tela inicial">
@@ -29,7 +30,7 @@
       <a href="desconstruido.html" data-nav="decon">Desconstruído</a>
     </nav>
     <div class="hud-r"><span>HI</span><b id="hi">000000</b> <span id="lives">♥♥♥</span>
-      <button data-lang="pt">PT</button><button data-lang="en">EN</button><button id="snd" aria-pressed="false">SND OFF</button><button id="readBtn">LER</button></div>
+      <button data-lang="pt">PT</button><button data-lang="en">EN</button><button id="autoBtn" aria-pressed="false">AUTO</button><button id="snd" aria-pressed="false">SND OFF</button><button id="readBtn">LER</button></div>
   </header>
 
   <div class="screen" id="screen">
@@ -45,5 +46,6 @@
 
   <div class="crt" aria-hidden="true"></div>
   <script type="module" src="js/retro.js"></script>
+  <script type="module" src="js/summary.js"></script>
 </body>
 </html>

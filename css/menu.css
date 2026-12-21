@@ -11,11 +11,11 @@ a { color: inherit; }
 .lang button[aria-pressed="true"] { background: var(--acc2); color: #10201c; }
 
 main { position: relative; z-index: 5; max-width: 1180px; margin: 0 auto; padding: 0 1.4rem; }
-.intro { padding: 18vh 0 3rem; }
+.intro { padding: 11vh 0 1.4rem; }
 .kicker { margin: 0 0 1rem; font: 700 .75rem "JetBrains Mono", monospace; letter-spacing: .3em; text-transform: uppercase; color: var(--acc); }
-h1 { margin: 0; font-size: clamp(3rem, 11vw, 8rem); line-height: .92; font-weight: 800; letter-spacing: -.04em; background: linear-gradient(100deg, #fff 40%, var(--acc)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { max-width: 38rem; margin: 1.6rem 0 0; font-size: 1.15rem; color: var(--mut); }
-.pick { margin: 2.4rem 0 0; font: 700 .85rem "JetBrains Mono", monospace; color: var(--acc2); }
+h1 { margin: 0; font-size: clamp(2.6rem, 8vw, 5.6rem); line-height: .92; font-weight: 800; letter-spacing: -.04em; background: linear-gradient(100deg, #fff 40%, var(--acc)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { max-width: 38rem; margin: 1rem 0 0; font-size: 1.05rem; color: var(--mut); }
+.pick { margin: 2rem 0 0; font: 700 .85rem "JetBrains Mono", monospace; color: var(--acc2); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
 .card { display: grid; grid-template-rows: auto 1fr; text-decoration: none; border-radius: 20px; overflow: hidden; background: #ffffff0a; border: 1px solid var(--line); transition: transform .25s ease, border-color .25s, box-shadow .25s; animation: rise .7s both; animation-delay: calc(var(--i) * 90ms); will-change: transform; }
@@ -41,3 +41,10 @@ h1 { margin: 0; font-size: clamp(3rem, 11vw, 8rem); line-height: .92; font-weigh
 @keyframes step { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
 @keyframes tail { 50% { transform: rotate(12deg); } }
 @media (prefers-reduced-motion: reduce) { .card { animation: none; } #tail, .cat.walk rect { animation: none; } html { scroll-behavior: auto; } }
+
+/* resumo para recrutadores no menu */
+.sum-inline { margin-top: 1.4rem; background: #ffffff0c; border: 1px solid var(--line); border-radius: 20px; padding: 1.3rem 1.4rem 1.2rem; font-weight: 400; font-size: 15px; }
+.sum-inline h3 { color: var(--acc2); }
+.sum-inline .sum-hi { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.sum-inline .sum-hi li { align-content: start; }
+.sum-inline .sum-lead { font-size: 1.15em; max-width: 52rem; }

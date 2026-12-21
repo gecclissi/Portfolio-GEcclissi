@@ -107,3 +107,11 @@ body.reading { overflow: hidden; }
   .hud button { padding: .3rem .4rem; font-size: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .crt, .attract .blink, .overlay .blink, .stage.cp { animation: none; } html { scroll-behavior: auto; } }
+/* tutorial e botões da tela inicial */
+.overlay .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: .7rem; text-align: left; counter-reset: s; font-size: 10px; line-height: 1.8; }
+.overlay .steps li { counter-increment: s; display: flex; gap: .7rem; align-items: baseline; }
+.overlay .steps li::before { content: counter(s); flex: none; width: 1.8em; height: 1.8em; display: grid; place-items: center; background: var(--pink); color: #12031a; font-size: 10px; }
+.overlay .btns { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.go.alt { background: var(--cyan); display: grid; gap: .3rem; }
+.go.alt small { font-size: 8px; opacity: .8; line-height: 1.5; }
+.hud #autoBtn[aria-pressed="true"] { background: var(--yellow); color: #05050f; border-color: var(--yellow); }

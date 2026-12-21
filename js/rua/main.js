@@ -49,9 +49,7 @@ S("w5", null, "walk", at(98.5), at(111.5));
 S("job1", 1.5, "sit", at(111.5), at(111.5), { card: "job1" });
 S("w6", null, "walk", at(111.5), at(124.5));
 S("job2", 1.5, "sit", at(124.5), at(124.5), { card: "job2" });
-S("w7", null, "walk", at(124.5), at(146));
-S("promo", 1.9, "sit", at(146), at(146), { card: "promo" });
-S("w8", null, "walk", at(146), at(190));
+S("w7", null, "walk", at(124.5), at(190));
 S("repos", 2.2, "sit", at(190), at(190), { card: "repos" });
 S("w9", null, "walk", at(190), at(219));
 S("edu", 1.6, "sit", at(219), at(219), { card: "edu" });
@@ -180,17 +178,14 @@ function cardHTML(id, t) {
       const j = t.jobs[2 - Number(id.slice(3))];
       return `${n("02 / " + sec.work)}<div class="when">${j.when}</div><h2>${j.title}</h2><p class="big">${j.co} · ${j.tag}</p><p>${j.desc}</p><p class="tags">${j.stack}</p>`;
     }
-    case "promo":
-      return `${n("03")}<h2>${sec.promo}</h2><p>${t.promoLead}</p>
-        <div class="promos">${PROMOS.map((p) => `<span style="background:${p.color}">${p.name}</span>`).join("")}</div><p><small>${t.promoNote}</small></p>`;
     case "repos":
-      return `${n("04")}<h2>${sec.repos}</h2><p>${t.reposLead}</p>
+      return `${n("03")}<h2>${sec.repos}</h2><p>${t.reposLead}</p>
         ${REPOS.map((r, i) => `<div class="repo"><a href="${r.url}" target="_blank" rel="noopener">${r.name} ↗</a><p>${t.reposDesc[i]}</p><span class="tags">${r.tags}</span></div>`).join("")}
         <div class="links"><a href="${CONTACT.github}?tab=repositories" target="_blank" rel="noopener"><span>${t.reposAll}</span><span>${CONTACT.githubLabel}</span></a></div>`;
     case "edu":
-      return `${n("05")}<h2>${sec.edu}</h2>${t.edu.map(([w, h, p]) => `<div class="repo"><span class="when">${w}</span><p class="big" style="margin:.1rem 0">${h}</p><p>${p}</p></div>`).join("")}`;
+      return `${n("04")}<h2>${sec.edu}</h2>${t.edu.map(([w, h, p]) => `<div class="repo"><span class="when">${w}</span><p class="big" style="margin:.1rem 0">${h}</p><p>${p}</p></div>`).join("")}`;
     case "contact":
-      return `${n("06")}<h2>${sec.contact}</h2><p class="big">${t.contactLead}</p>
+      return `${n("05")}<h2>${sec.contact}</h2><p class="big">${t.contactLead}</p>
         <div class="links">
           <a href="mailto:${CONTACT.email}"><span>${t.labels.email}</span><span>${CONTACT.email}</span></a>
           <a href="${CONTACT.linkedin}" target="_blank" rel="noopener"><span>linkedin</span><span>${CONTACT.linkedinLabel}</span></a>
@@ -217,7 +212,7 @@ function setCard(id) {
 /* ============================================================
    UI: idioma, paradas, hero
    ============================================================ */
-const STOPS = [["sleep", "start"], ["about", "about"], ["stack", "stack"], ["job0", "work"], ["promo", "promo"], ["repos", "repos"], ["edu", "edu"], ["end", "contact"]];
+const STOPS = [["sleep", "start"], ["about", "about"], ["stack", "stack"], ["job0", "work"], ["repos", "repos"], ["edu", "edu"], ["end", "contact"]];
 function renderStatic() {
   const t = T[lang];
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
@@ -228,7 +223,7 @@ function renderStatic() {
   const nav = t.nav;
   for (const a of document.querySelectorAll("[data-nav]")) a.textContent = nav[a.dataset.nav];
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  const labels = { start: lang === "pt" ? "início" : "start", about: t.sections.about, stack: t.sections.stack, work: t.sections.work, promo: "promo", repos: "repos", edu: lang === "pt" ? "formação" : "education", contact: t.sections.contact };
+  const labels = { start: lang === "pt" ? "início" : "start", about: t.sections.about, stack: t.sections.stack, work: t.sections.work, repos: "repos", edu: lang === "pt" ? "formação" : "education", contact: t.sections.contact };
   $("#stops").innerHTML = STOPS.map(([id, k]) => `<button data-stop="${id}">${labels[k]}</button>`).join("");
   shownCard = null;
 }

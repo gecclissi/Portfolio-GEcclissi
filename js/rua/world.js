@@ -1,6 +1,6 @@
 // Cenário da rua: quarto, cidade, esquina, lojas e praça final. Tudo procedural.
 import * as THREE from "three";
-import { SKILLS, PROMOS, REPOS } from "../content.js";
+import { SKILLS, REPOS } from "../content.js";
 
 /* ---------- constantes de layout (eixo X = caminho do gato) ---------- */
 export const L = {
@@ -373,31 +373,6 @@ export function buildWorld(scene) {
     const t = signMesh([s.name, s.sub], 8, 2, { bg: s.c, fg: "#ffffff", sub: "#ffffffcc" });
     t.position.set(px, 8.0 + L.sidewalk, pz + 1.87);
     scene.add(t);
-  }
-
-  // 4. fliperama das promoções
-  {
-    const px = 152, pz = -3.4;
-    box(scene, 20, 10, 3.6, "#1a1330", px, 5 + L.sidewalk, pz);
-    const neon = signMesh(["PROMO MACHINE", "raspe · gire · ganhe"], 14, 3, { bg: "#1a1330", fg: "#ff5fd2", sub: "#59f0ff" });
-    neon.position.set(px, 8.2 + L.sidewalk, pz + 1.85);
-    scene.add(neon);
-    box(scene, 16, 5, 0.1, "#2b1f55", px, 2.8 + L.sidewalk, pz + 1.85, { emissive: "#6a3bff", emissiveIntensity: 0.3 });
-    // varal de bandeirinhas
-    PROMOS.forEach((p, k) => {
-      const fx = px - 9.5 + k * 2.7;
-      const f = signMesh(p.name, 2.4, 1.2, { bg: p.color, fg: "#14141a" });
-      f.position.set(fx, 6.8 - Math.sin((k / 7) * Math.PI) * -0.6 + L.sidewalk - 1.0, 1.4);
-      f.rotation.z = (k % 2 ? 1 : -1) * 0.06;
-      scene.add(f);
-    });
-    box(scene, 22, 0.08, 0.08, "#222", px, 7.0 + L.sidewalk, 1.4);
-    // fliperamas na frente
-    for (let k = 0; k < 3; k++) {
-      const ax = px - 5 + k * 5, c = ["#ff5470", "#4ea8de", "#e8c547"][k];
-      box(scene, 1.8, 3.4, 1.6, c, ax, 1.7 + L.sidewalk, pz + 1.4);
-      box(scene, 1.4, 1.0, 0.1, "#101018", ax, 2.5 + L.sidewalk, pz + 2.22, { emissive: "#59f0ff", emissiveIntensity: 0.6 });
-    }
   }
 
   // 5. placas dos repositórios

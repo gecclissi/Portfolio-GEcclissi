@@ -33,7 +33,7 @@
      1. PEÇAS FALTANDO
      ============================================================ */
   const KINDS = [
-    ["skill", ".skill", 2], ["job", ".job", 1], ["promo", ".promo-card", 1],
+    ["skill", ".skill", 2], ["job", ".job", 1],
     ["proj", ".proj:not(.proj-all)", 1], ["edu", ".edu", 1], ["contact", ".c-link", 1]
   ];
   const solvedBefore = localStorage.getItem("deconSolved") === "1" || params.has("assembled");

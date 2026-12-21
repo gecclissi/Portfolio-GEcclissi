@@ -12,9 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/summary.css" />
   <link rel="stylesheet" href="css/menu.css" />
 </head>
-<body>
+<body data-no-summary>
   <div class="bg" aria-hidden="true"></div>
   <header class="top">
     <span class="brand">GE//</span>
@@ -28,9 +29,11 @@
       <p class="kicker" id="kicker"></p>
       <h1>Gabriel<br />Ecclissi</h1>
       <p class="lead" id="lead"></p>
-      <p class="pick" id="pick"></p>
     </section>
 
+    <section class="sum-inline" id="summary" aria-label="Resumo"></section>
+
+    <p class="pick" id="pick2"></p>
     <nav class="cards" id="cards" aria-label="Versões do portfólio"></nav>
 
     <footer class="foot">
