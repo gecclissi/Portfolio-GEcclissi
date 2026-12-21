@@ -1,0 +1,43 @@
+:root { --bg: #0a0b14; --ink: #f4efe8; --mut: #a9a6bd; --acc: #ffb454; --acc2: #7ad2c0; --line: rgba(255, 255, 255, .14); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, "Segoe UI", sans-serif; font-weight: 300; line-height: 1.6; padding-bottom: 110px; }
+a { color: inherit; }
+.bg { position: fixed; inset: 0; z-index: 0; background: radial-gradient(60% 50% at 15% 10%, #3a1d5c55, transparent), radial-gradient(50% 50% at 90% 20%, #0f4a5a55, transparent), radial-gradient(60% 60% at 50% 100%, #5a2a1a44, transparent); }
+.top { position: fixed; z-index: 20; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.4rem; }
+.brand { font: 800 1.1rem "JetBrains Mono", monospace; letter-spacing: .06em; }
+.lang button { font: 700 .75rem "JetBrains Mono", monospace; background: #ffffff10; color: var(--ink); border: 1px solid var(--line); padding: .35rem .6rem; cursor: pointer; }
+.lang button:first-child { border-radius: 8px 0 0 8px; } .lang button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
+.lang button[aria-pressed="true"] { background: var(--acc2); color: #10201c; }
+
+main { position: relative; z-index: 5; max-width: 1180px; margin: 0 auto; padding: 0 1.4rem; }
+.intro { padding: 18vh 0 3rem; }
+.kicker { margin: 0 0 1rem; font: 700 .75rem "JetBrains Mono", monospace; letter-spacing: .3em; text-transform: uppercase; color: var(--acc); }
+h1 { margin: 0; font-size: clamp(3rem, 11vw, 8rem); line-height: .92; font-weight: 800; letter-spacing: -.04em; background: linear-gradient(100deg, #fff 40%, var(--acc)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { max-width: 38rem; margin: 1.6rem 0 0; font-size: 1.15rem; color: var(--mut); }
+.pick { margin: 2.4rem 0 0; font: 700 .85rem "JetBrains Mono", monospace; color: var(--acc2); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
+.card { display: grid; grid-template-rows: auto 1fr; text-decoration: none; border-radius: 20px; overflow: hidden; background: #ffffff0a; border: 1px solid var(--line); transition: transform .25s ease, border-color .25s, box-shadow .25s; animation: rise .7s both; animation-delay: calc(var(--i) * 90ms); will-change: transform; }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+.card:hover, .card:focus-visible { border-color: var(--acc); box-shadow: 0 24px 60px #0009; outline: none; }
+.card .shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
+.card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
+.card:hover img { transform: scale(1.06); }
+.card .body { display: grid; gap: .4rem; padding: 1.1rem 1.2rem 1.3rem; align-content: start; }
+.card em { font: 700 .68rem "JetBrains Mono", monospace; font-style: normal; letter-spacing: .15em; text-transform: uppercase; color: var(--acc2); }
+.card b { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+.card .body > span { color: var(--mut); font-size: .92rem; }
+.card i { font-style: normal; font-weight: 600; color: var(--acc); margin-top: .4rem; }
+
+.foot { display: flex; gap: 1.6rem; flex-wrap: wrap; margin: 4rem 0 0; font: .8rem "JetBrains Mono", monospace; color: var(--mut); }
+.foot a:hover { color: var(--acc); }
+
+.cat { position: fixed; z-index: 30; left: 0; bottom: 14px; pointer-events: none; filter: drop-shadow(0 8px 10px #0008); }
+.cat .walk, .cat.walk { }
+.cat.walk rect { animation: step .4s ease-in-out infinite; transform-box: view-box; transform-origin: 50% 36px; }
+.cat.walk rect:nth-of-type(odd) { animation-direction: reverse; }
+#tail { animation: tail 2.4s ease-in-out infinite; }
+@keyframes step { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+@keyframes tail { 50% { transform: rotate(12deg); } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } #tail, .cat.walk rect { animation: none; } html { scroll-behavior: auto; } }

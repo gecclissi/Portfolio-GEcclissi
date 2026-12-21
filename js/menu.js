@@ -1,0 +1,71 @@
+import { getLang, setLang } from "./content.js";
+
+const TXT = {
+  pt: {
+    kicker: "Desenvolvedor de Software Full Stack",
+    lead: "Eu pego o inimaginável e coloco em produção. O conteúdo é o mesmo nas quatro versões, só muda o jeito de ver.",
+    pick: "Escolha como quer ver",
+    open: "Abrir",
+    cards: [
+      { href: "rua.html", img: "assets/prev-rua.jpg", tag: "3D · rolagem", title: "Rua 3D", text: "Um gato acorda, pula a janela e atravessa a cidade desviando de carros, mostrando o que eu construí até encontrar uma gatinha." },
+      { href: "retro.html", img: "assets/prev-retro.jpg", tag: "pixel · fliperama", title: "Retrô", text: "Fliperama com fases, moedas e placar. Um gato de pixel corre no rodapé enquanto você rola." },
+      { href: "modern.html", img: "assets/prev-modern.jpg", tag: "AR · vidro", title: "Moderno", text: "Visual de realidade aumentada, com mira de escaneamento, painéis de vidro e um gato caminhando pela tela." },
+      { href: "desconstruido.html", img: "assets/prev-decon.jpg", tag: "caos · interativo", title: "Desconstruído", text: "O site quebra a cada clique. Arraste os pedaços de volta para o lugar antes que o gato derrube mais alguma coisa." }
+    ]
+  },
+  en: {
+    kicker: "Full Stack Software Developer",
+    lead: "I take the unimaginable and put it in production. The content is the same in all four versions, only the way of seeing it changes.",
+    pick: "Choose how you want to see it",
+    open: "Open",
+    cards: [
+      { href: "rua.html", img: "assets/prev-rua.jpg", tag: "3D · scroll", title: "3D Street", text: "A cat wakes up, jumps out of the window and crosses the city dodging cars, showing what I built until it meets a female cat." },
+      { href: "retro.html", img: "assets/prev-retro.jpg", tag: "pixel · arcade", title: "Retro", text: "Arcade with stages, coins and a score. A pixel cat runs along the bottom while you scroll." },
+      { href: "modern.html", img: "assets/prev-modern.jpg", tag: "AR · glass", title: "Modern", text: "Augmented-reality look, with a scanning reticle, glass panels and a cat walking across the screen." },
+      { href: "desconstruido.html", img: "assets/prev-decon.jpg", tag: "chaos · interactive", title: "Deconstructed", text: "The site breaks with every click. Drag the pieces back into place before the cat knocks something else over." }
+    ]
+  }
+};
+
+let lang = getLang();
+function render() {
+  const t = TXT[lang];
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  document.getElementById("kicker").textContent = t.kicker;
+  document.getElementById("lead").textContent = t.lead;
+  document.getElementById("pick").textContent = "↓ " + t.pick;
+  document.getElementById("cards").innerHTML = t.cards
+    .map((c, i) => `<a class="card" href="${c.href}" style="--i:${i}">
+      <span class="shot"><img src="${c.img}" alt="" loading="${i < 2 ? "eager" : "lazy"}" /></span>
+      <span class="body"><em>${c.tag}</em><b>${c.title}</b><span>${c.text}</span><i>${t.open} →</i></span></a>`)
+    .join("");
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  tilt();
+}
+document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; setLang(lang); render(); }));
+
+/* inclinação dos cartões seguindo o mouse */
+function tilt() {
+  if (matchMedia("(prefers-reduced-motion: reduce), (hover: none)").matches) return;
+  document.querySelectorAll(".card").forEach((c) => {
+    c.addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      c.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px)`;
+    });
+    c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+  });
+}
+
+/* gato passeia no rodapé e acompanha o mouse */
+const cat = document.getElementById("cat");
+let cx = 40, tx = 40, dir = 1;
+addEventListener("pointermove", (e) => { tx = Math.min(innerWidth - 130, Math.max(10, e.clientX - 60)); });
+(function loop() {
+  const d = tx - cx;
+  if (Math.abs(d) > 2) { dir = d > 0 ? 1 : -1; cx += d * 0.04; cat.classList.add("walk"); } else cat.classList.remove("walk");
+  cat.style.transform = `translateX(${cx}px) scaleX(${dir})`;
+  requestAnimationFrame(loop);
+})();
+
+render();

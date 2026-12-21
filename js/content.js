@@ -54,7 +54,7 @@ export const T = {
     name: "GABRIEL ECCLISSI",
     role: "Desenvolvedor de Software Full Stack",
     tagline: "Eu pego o inimaginável e coloco em produção.",
-    nav: { retro: "Retrô", modern: "Moderno", street: "Rua 3D", decon: "Desconstruído" },
+    nav: { menu: "☰ Menu", retro: "Retrô", modern: "Moderno", street: "Rua 3D", decon: "Desconstruído" },
     scroll: "role para continuar",
     sections: {
       about: "Quem é ele?", stack: "Arsenal", work: "Trajetória", promo: "A máquina de promoções",
@@ -105,7 +105,7 @@ export const T = {
     name: "GABRIEL ECCLISSI",
     role: "Full Stack Software Developer",
     tagline: "I take the unimaginable and put it in production.",
-    nav: { retro: "Retro", modern: "Modern", street: "3D Street", decon: "Deconstructed" },
+    nav: { menu: "☰ Menu", retro: "Retro", modern: "Modern", street: "3D Street", decon: "Deconstructed" },
     scroll: "scroll to continue",
     sections: {
       about: "Who is he?", stack: "Arsenal", work: "Experience", promo: "The promotions machine",

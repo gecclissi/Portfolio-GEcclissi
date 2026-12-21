@@ -1,0 +1,46 @@
+/* Extensões do desconstruído: gatinho, rachaduras e pedaços soltos */
+#cracks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8000; overflow: hidden; }
+.crack { position: absolute; fill: none; stroke: var(--accent, #3dff4b); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px var(--accent, #3dff4b)); animation: crackin .28s ease-out both; }
+@keyframes crackin { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+.paw { position: absolute; font-size: 18px; opacity: .55; animation: pawfade 5s ease-out forwards; }
+@keyframes pawfade { to { opacity: 0; } }
+
+.loose { cursor: grab !important; outline: 2px dashed var(--accent, #3dff4b); outline-offset: 4px; touch-action: none; user-select: none; z-index: 60; box-shadow: 0 14px 30px #0008; }
+.loose.dragging { cursor: grabbing !important; }
+.loose.near { outline-style: solid; outline-color: #fff; }
+
+.shake-once main, .shake-once .hero { animation: shake1 .16s; }
+@keyframes shake1 { 25% { transform: translate(-3px, 2px); } 75% { transform: translate(3px, -2px); } }
+
+.integrity { position: fixed; left: 18px; bottom: 18px; z-index: 9000; font: 11px/1 var(--font-mono, monospace); letter-spacing: .12em; color: var(--muted, #aaa); display: grid; grid-template-columns: auto auto; gap: 6px 10px; align-items: center; padding: 8px 10px; background: #000a; border: 1px solid var(--line, #fff3); }
+.integrity b { color: var(--accent, #3dff4b); font-weight: 400; }
+.i-bar { grid-column: 1 / -1; height: 4px; background: #ffffff20; }
+.i-bar i { display: block; height: 100%; width: 100%; background: var(--accent, #3dff4b); transition: width .3s; }
+.integrity[data-level="warn"] .i-bar i, .integrity[data-level="warn"] b { background-color: #ffb454; color: #ffb454; }
+.integrity[data-level="bad"] .i-bar i, .integrity[data-level="bad"] b { background-color: #ff4d6d; color: #ff4d6d; }
+.integrity[data-level="warn"] .i-bar i, .integrity[data-level="bad"] .i-bar i { background-image: none; }
+
+.menu-link { font: 12px var(--font-mono, monospace); letter-spacing: .08em; text-decoration: none; color: var(--ink, #fff); border: 1px solid var(--line, #fff4); padding: 8px 10px; margin-right: 10px; white-space: nowrap; }
+.menu-link:hover { border-color: var(--accent, #3dff4b); color: var(--accent, #3dff4b); }
+
+.walker { position: fixed; left: 0; bottom: 58px; z-index: 9100; width: 110px; height: 59px; pointer-events: none; will-change: transform; }
+.walker svg { display: block; cursor: pointer; pointer-events: auto; filter: drop-shadow(0 8px 8px #0009); transition: transform .15s; }
+.walker .leg { transform-box: view-box; }
+.walker.walk .bl, .walker.walk .fr { animation: wstep .4s ease-in-out infinite; }
+.walker.walk .br, .walker.walk .fl { animation: wstep .4s ease-in-out infinite reverse; }
+@keyframes wstep { 0%, 100% { transform: rotate(-28deg); } 50% { transform: rotate(28deg); } }
+#w-tail { animation: wtail 2.4s ease-in-out infinite; }
+@keyframes wtail { 50% { transform: rotate(12deg); } }
+.walker[data-mood="nervous"] #w-tail { animation-duration: .6s; }
+.walker[data-mood="panic"] #w-tail { animation-duration: .2s; }
+.walker[data-mood="panic"] svg { animation: wshake .18s infinite; }
+@keyframes wshake { 25% { translate: -2px 0; } 75% { translate: 2px 0; } }
+.walker.startled svg { animation: wjump .45s ease-out; }
+@keyframes wjump { 40% { translate: 0 -22px; } }
+.walker.happy svg { animation: wjump .5s ease-out; }
+.w-bubble { position: absolute; left: 50%; top: -38px; transform: translateX(-50%) scale(.6); padding: 5px 10px; background: #fffaf0; color: #1a1020; font: 700 12px var(--font-mono, monospace); opacity: 0; transition: .2s; white-space: nowrap; max-width: min(80vw, 420px); pointer-events: none; box-shadow: 3px 3px 0 #000; }
+.w-bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
+body.destroyed .walker svg { filter: drop-shadow(0 8px 8px #0009) hue-rotate(120deg) saturate(1.5); }
+
+@media (max-width: 720px) { .integrity { bottom: 70px; } .walker { bottom: 30px; } }
+@media (prefers-reduced-motion: reduce) { .walker.walk .leg, #w-tail, .walker[data-mood] svg, .shake-once main, .shake-once .hero { animation: none; } }
