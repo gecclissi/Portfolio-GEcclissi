@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Ecclissi · Retrô Arcade</title>
+  <meta name="description" content="Portfólio de Gabriel Ecclissi em formato de fliperama: fases, moedas, pontuação e um gato de rua correndo enquanto você rola a página." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/retro.css" />
+</head>
+<body>
+  <div id="attract" class="attract" role="dialog" aria-label="Tela inicial">
+    <p class="a-top">GABRIEL ECCLISSI</p>
+    <h1>PORTFOLIO<br />ARCADE</h1>
+    <button id="coin" class="blink">INSERT COIN</button>
+    <p class="a-sub" id="aSub">clique ou aperte ENTER</p>
+    <p class="a-sub"><a href="#" id="skip">pular intro</a></p>
+  </div>
+
+  <header class="hud">
+    <div class="hud-l"><span>SCORE</span><b id="score">000000</b></div>
+    <nav class="versions" aria-label="Versões">
+      <a href="retro.html" aria-current="page" data-nav="retro">Retrô</a>
+      <a href="modern.html" data-nav="modern">Moderno</a>
+      <a href="rua.html" data-nav="street">Rua 3D</a>
+      <a href="index.html" data-nav="decon">Desconstruído</a>
+    </nav>
+    <div class="hud-r"><span>HI</span><b id="hi">000000</b> <span id="lives">♥♥♥</span>
+      <button data-lang="pt">PT</button><button data-lang="en">EN</button><button id="snd" aria-pressed="false">SND OFF</button></div>
+  </header>
+
+  <main id="main" class="stage-wrap"></main>
+
+  <div class="game" aria-hidden="true">
+    <canvas id="game"></canvas>
+    <div class="stage-label" id="stageLabel">STAGE 1</div>
+  </div>
+  <div class="crt" aria-hidden="true"></div>
+  <script type="module" src="js/retro.js"></script>
+</body>
+</html>

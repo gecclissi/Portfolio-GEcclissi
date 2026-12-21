@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Ecclissi · Rua 3D</title>
+  <meta name="description" content="Versão 3D do portfólio de Gabriel Ecclissi: role a página e acompanhe um gato de rua saindo de casa, atravessando a cidade e mostrando cada projeto pelo caminho." />
+  <meta property="og:title" content="Gabriel Ecclissi · Rua 3D" />
+  <meta property="og:description" content="Um gato acorda, pula a janela e atravessa a cidade mostrando o que eu construí." />
+  <link rel="stylesheet" href="css/rua.css" />
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="brand" href="rua.html">GE//</a>
+    <nav class="versions" aria-label="Versões do portfólio">
+      <a href="retro.html" data-nav="retro">Retrô</a>
+      <a href="modern.html" data-nav="modern">Moderno</a>
+      <a href="rua.html" data-nav="street" aria-current="page">Rua 3D</a>
+      <a href="index.html" data-nav="decon">Desconstruído</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma">
+      <button data-lang="pt">PT</button><button data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <div id="hero" class="hero" aria-live="polite">
+    <p class="kicker" id="heroRole"></p>
+    <h1 id="heroName">GABRIEL ECCLISSI</h1>
+    <p class="tag" id="heroTag"></p>
+    <p class="hint" id="heroHint"></p>
+  </div>
+
+  <aside id="card" class="card" aria-live="polite"></aside>
+  <div id="caption" class="caption"></div>
+  <div id="bubble" class="bubble"></div>
+  <div id="beep" class="beep">BIIIIIP!</div>
+
+  <nav id="stops" class="stops" aria-label="Paradas"></nav>
+  <div class="progress"><span id="bar"></span></div>
+
+  <div id="loading" class="loading">carregando a rua…</div>
+  <div id="nogl" class="nogl" hidden>
+    <p>Seu navegador não conseguiu abrir o 3D.</p>
+    <p><a href="modern.html">Ver a versão moderna</a> · <a href="retro.html">versão retrô</a></p>
+  </div>
+
+  <noscript><p style="position:fixed;inset:auto 1rem 1rem;color:#fff">Esta versão precisa de JavaScript.</p></noscript>
+  <div id="spacer" aria-hidden="true"></div>
+  <script type="module" src="js/rua/main.js"></script>
+</body>
+</html>

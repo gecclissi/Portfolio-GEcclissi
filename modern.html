@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Ecclissi · Moderno AR</title>
+  <meta name="description" content="Portfólio de Gabriel Ecclissi com visual de realidade aumentada: painéis de vidro, mira de escaneamento e um gato caminhando pela tela enquanto você rola." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/modern.css" />
+</head>
+<body>
+  <div class="cam" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="points" id="points"></div>
+    <div class="vignette"></div>
+    <div class="sweep" id="sweep"></div>
+  </div>
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="reticle" id="reticle" aria-hidden="true"><span id="reticleTxt">SCAN</span></div>
+
+  <header class="top">
+    <div class="rec"><span class="dot"></span> AR·CAM 01 <small id="coords">X 0.00 · Y 0.00 · D 2.4m</small></div>
+    <nav class="versions" aria-label="Versões do portfólio">
+      <a href="retro.html" data-nav="retro">Retrô</a>
+      <a href="modern.html" aria-current="page" data-nav="modern">Moderno</a>
+      <a href="rua.html" data-nav="street">Rua 3D</a>
+      <a href="index.html" data-nav="decon">Desconstruído</a>
+    </nav>
+    <div class="lang"><button data-lang="pt">PT</button><button data-lang="en">EN</button></div>
+  </header>
+
+  <main id="main"></main>
+
+  <div class="walker" id="walker" aria-hidden="true">
+    <div class="bubble" id="bubble">miau!</div>
+    <svg viewBox="0 0 120 64" width="120" height="64" id="cat">
+      <g id="tail" style="transform-origin: 20px 30px"><path d="M20 30 C4 28 2 14 10 8" fill="none" stroke="#ff9d4a" stroke-width="6" stroke-linecap="round"/></g>
+      <g class="leg bl" style="transform-origin: 30px 38px"><rect x="27" y="36" width="7" height="22" rx="3.5" fill="#c9702a"/></g>
+      <g class="leg fl" style="transform-origin: 80px 38px"><rect x="77" y="36" width="7" height="22" rx="3.5" fill="#c9702a"/></g>
+      <ellipse cx="55" cy="34" rx="36" ry="16" fill="#ff9d4a"/>
+      <path d="M30 24 q4 -4 8 0 M46 22 q4 -4 8 0 M62 22 q4 -4 8 0" stroke="#c9702a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g class="leg br" style="transform-origin: 36px 38px"><rect x="33" y="36" width="7" height="22" rx="3.5" fill="#ff9d4a"/></g>
+      <g class="leg fr" style="transform-origin: 86px 38px"><rect x="83" y="36" width="7" height="22" rx="3.5" fill="#ff9d4a"/></g>
+      <circle cx="92" cy="24" r="14" fill="#ff9d4a"/>
+      <path d="M81 14 L83 2 L91 11 Z M97 11 L105 2 L105 16 Z" fill="#ff9d4a"/>
+      <path d="M84 12 L85 6 L89 11 Z M99 11 L103 6 L103 14 Z" fill="#ffb3c1"/>
+      <circle cx="98" cy="22" r="2" fill="#14141a"/><circle cx="90" cy="22" r="2" fill="#14141a"/>
+      <ellipse cx="102" cy="28" rx="6" ry="4" fill="#fff0d8"/><circle cx="105" cy="27" r="1.4" fill="#ff7f9a"/>
+    </svg>
+  </div>
+
+  <div class="progress"><span id="bar"></span></div>
+  <script type="module" src="js/modern.js"></script>
+</body>
+</html>
