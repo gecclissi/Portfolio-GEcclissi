@@ -41,12 +41,12 @@ export const PROMOS = [
 ];
 
 export const REPOS = [
-  { name: "Energi 2.0", url: "https://github.com/gecclissi/Energi2.0", tags: "React · Firebase · Redux" },
-  { name: "DB_GO_GAMES", url: "https://github.com/gecclissi/DB_GO_GAMES", tags: "Go · PostgreSQL · Docker" },
+  { name: "MineQuest", url: "https://github.com/gecclissi/Update-QuestCraft-Minequest-V26.2", tags: "Java · VR · Meta Quest" },
+  { name: "MidGuitar", url: "https://github.com/gecclissi/MidGuitar", tags: "Python · MIDI · Rock Band" },
+  { name: "Portfolio GEcclissi", url: "https://github.com/gecclissi/Portfolio-GEcclissi", tags: "JavaScript · Three.js · Canvas" },
+  { name: "Use Your Words PT-BR", url: "https://github.com/gecclissi/Use-Your-Words-PTBR", tags: "Localization · PT-BR" },
   { name: "Fox Game 3D", url: "https://github.com/gecclissi/Fox_Game-3D-Unity", tags: "Unity · C# · 3D" },
-  { name: "Flappy (Godot)", url: "https://github.com/gecclissi/flappy_bird_test_Godot", tags: "Godot · GDScript" },
-  { name: "Flappy VMU", url: "https://github.com/gecclissi/vmupro-Flappy-VMU", tags: "Lua · 8-bit · embedded" },
-  { name: "Gerador de QR Code", url: "https://github.com/gecclissi/gerador_qrcode", tags: "Python" }
+  { name: "Site Fabian Rodrigues", url: "https://github.com/gecclissi/-Fabian-Rodrigues", tags: "HTML · SEO · GitHub Pages" }
 ];
 
 export const T = {
@@ -82,14 +82,14 @@ export const T = {
     ],
     promoLead: "Campanhas de verdade que rodaram na plataforma que ajudei a construir: raspadinha, número da sorte, quiz, sorteio. Tudo no ar, em produção.",
     promoNote: "Marcas dos clientes das campanhas. Logos não reproduzidos.",
-    reposLead: "Recortes do GitHub. De API em Go a Flappy Bird rodando em um memory card de 8 bits.",
+    reposLead: "Recortes do GitHub: VR no Meta Quest, ferramenta MIDI para Rock Band, jogo em Unity, tradução de jogo e sites.",
     reposDesc: [
-      "App de monitoramento de energia: React + Firebase, Redux, checkout e dashboards.",
-      "API em Golang com Postgres containerizado.",
-      "Jogo 3D feito na Unity. Herança direta da faculdade de jogos digitais.",
-      "Clone de Flappy Bird em GDScript para domar a engine Godot.",
-      "Flappy Bird portado para o VMUPro em 8 bits.",
-      "Utilitário em Python para gerar QR codes."
+      "Minecraft Java moderno em VR standalone no Meta Quest, projeto da comunidade construído sobre QuestCraft, Pojlib e Vivecraft.",
+      "Estúdio MIDI que transforma guitarras e outros instrumentos de Rock Band e Guitar Hero em controladores MIDI para PC.",
+      "Este portfólio: quatro versões (rua 3D com um gato, fliperama jogável, realidade aumentada e desconstruído) em HTML, CSS e JS, com Three.js.",
+      "Tradução para português do Brasil do jogo Use Your Words: textos, menus e vídeos.",
+      "Jogo 3D feito na Unity, com documento de game design (GDD). Herança direta da faculdade de jogos digitais.",
+      "Site de um mágico ilusionista: página única com foco em SEO (sitemap, robots e meta tags), publicada no GitHub Pages."
     ],
     reposAll: "Ver tudo no GitHub",
     edu: [
@@ -133,14 +133,14 @@ export const T = {
     ],
     promoLead: "Real campaigns that ran on the platform I helped build: scratch cards, lucky numbers, quizzes, raffles. All live, in production.",
     promoNote: "Client brands of the campaigns. Logos not reproduced.",
-    reposLead: "GitHub highlights. From a Go API to Flappy Bird running on an 8-bit memory card.",
+    reposLead: "GitHub highlights: VR on the Meta Quest, a MIDI tool for Rock Band, a Unity game, a game translation and websites.",
     reposDesc: [
-      "Energy monitoring app: React + Firebase, Redux, checkout and dashboards.",
-      "Golang API with a containerized Postgres.",
-      "3D game made in Unity. Direct heritage of the digital games degree.",
-      "Flappy Bird clone in GDScript to tame the Godot engine.",
-      "Flappy Bird ported to the VMUPro in 8-bit.",
-      "Python utility to generate QR codes."
+      "Modern Minecraft Java Edition in standalone VR on the Meta Quest, a community project built on QuestCraft, Pojlib and Vivecraft.",
+      "MIDI studio that turns Rock Band and Guitar Hero guitars and instruments into MIDI controllers for PC.",
+      "This portfolio: four versions (3D street with a cat, playable arcade, augmented-reality look and deconstructed) in HTML, CSS and JS, with Three.js.",
+      "Brazilian Portuguese translation of the game Use Your Words: texts, menus and videos.",
+      "3D game made in Unity, with a game design document (GDD). Direct heritage of the digital games degree.",
+      "Website for a stage magician: single page focused on SEO (sitemap, robots and meta tags), published on GitHub Pages."
     ],
     reposAll: "See everything on GitHub",
     edu: [
