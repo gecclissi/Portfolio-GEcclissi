@@ -2,9 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Gabriel Ecclissi · Retrô Arcade</title>
-  <meta name="description" content="Portfólio de Gabriel Ecclissi em formato de fliperama: fases, moedas, pontuação e um gato de rua correndo enquanto você rola a página." />
+  <meta name="description" content="Portfólio de Gabriel Ecclissi em formato de fliperama jogável: pule os carros com o gatinho e passe pelos checkpoints para conhecer cada parte da minha trajetória." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
@@ -15,12 +15,12 @@
     <p class="a-top">GABRIEL ECCLISSI</p>
     <h1>PORTFOLIO<br />ARCADE</h1>
     <button id="coin" class="blink">INSERT COIN</button>
-    <p class="a-sub" id="aSub">clique ou aperte ENTER</p>
-    <p class="a-sub"><a href="#" id="skip">pular intro</a></p>
+    <p class="a-sub" id="aSub"></p>
+    <p class="a-sub"><a href="#" id="skip"></a></p>
   </div>
 
-  <header class="hud">
-    <div class="hud-l"><span>SCORE</span><b id="score">000000</b></div>
+  <header class="hud" id="hud">
+    <div class="hud-l"><span>SCORE</span><b id="score">000000</b><span>CP</span><b id="cpn">0/7</b></div>
     <nav class="versions" aria-label="Versões">
       <a href="index.html" data-nav="menu">&#9776; Menu</a>
       <a href="retro.html" aria-current="page" data-nav="retro">Retrô</a>
@@ -29,15 +29,20 @@
       <a href="desconstruido.html" data-nav="decon">Desconstruído</a>
     </nav>
     <div class="hud-r"><span>HI</span><b id="hi">000000</b> <span id="lives">♥♥♥</span>
-      <button data-lang="pt">PT</button><button data-lang="en">EN</button><button id="snd" aria-pressed="false">SND OFF</button></div>
+      <button data-lang="pt">PT</button><button data-lang="en">EN</button><button id="snd" aria-pressed="false">SND OFF</button><button id="readBtn">LER</button></div>
   </header>
 
-  <main id="main" class="stage-wrap"></main>
-
-  <div class="game" aria-hidden="true">
-    <canvas id="game"></canvas>
-    <div class="stage-label" id="stageLabel">STAGE 1</div>
+  <div class="screen" id="screen">
+    <canvas id="game" aria-label="Jogo: gatinho pulando carros"></canvas>
+    <div class="overlay" id="overlay"></div>
+    <div class="progress"><span id="bar"></span></div>
   </div>
+
+  <section id="reader" class="reader" hidden aria-label="Conteúdo completo">
+    <button id="closeReader" class="close">✕</button>
+    <main id="main" class="stage-wrap"></main>
+  </section>
+
   <div class="crt" aria-hidden="true"></div>
   <script type="module" src="js/retro.js"></script>
 </body>

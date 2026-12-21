@@ -1,7 +1,7 @@
 :root { --bg: #0a0a1f; --pink: #ff2bd6; --cyan: #2bf0ff; --yellow: #ffe14a; --green: #5dff7a; --ink: #f4f1ff; --px: 4px; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Press Start 2P", ui-monospace, Consolas, monospace; font-size: 11px; line-height: 1.9; padding: 4.2rem 0 230px; image-rendering: pixelated; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Press Start 2P", ui-monospace, Consolas, monospace; font-size: 11px; line-height: 1.9; padding: 0; overflow: hidden; height: 100vh; height: 100dvh; image-rendering: pixelated; }
 a { color: var(--cyan); }
 button { font: inherit; }
 
@@ -76,15 +76,34 @@ button { font: inherit; }
 .end { text-align: center; color: var(--green); padding: 1rem 0 0; }
 .end button { margin-top: 1rem; background: none; border: 3px solid var(--green); color: var(--green); padding: .8rem 1.2rem; cursor: pointer; }
 
-/* tela do jogo (fixa embaixo) */
-.game { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; height: 200px; border-top: 6px solid var(--cyan); background: #05050f; }
-.game canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
-.stage-label { position: absolute; left: 10px; top: 8px; color: var(--yellow); font-size: 9px; text-shadow: 2px 2px 0 #000; }
+/* tela do jogo */
+.screen { position: fixed; left: 0; right: 0; bottom: 0; top: 58px; background: #05050f; touch-action: manipulation; }
+.screen canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; cursor: pointer; }
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #ffffff1a; z-index: 3; }
+.progress span { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--green) 0 8px, transparent 8px 10px); }
+.overlay { position: absolute; inset: 0; display: none; place-items: center; padding: 1rem; overflow: auto; z-index: 4; }
+.overlay.show { display: grid; }
+.overlay.cpbox { background: #05050fcc; align-items: start; }
+.overlay .msg { text-align: center; display: grid; gap: 1rem; justify-items: center; background: #05050fd9; padding: 1.6rem 1.4rem; border: 4px solid var(--cyan); max-width: min(92vw, 640px); }
+.overlay .msg p { margin: 0; } .overlay .small { font-size: 9px; color: #cfcaff; line-height: 1.8; } .overlay .dim { color: #8d89cf; }
+.overlay .blink { color: var(--yellow); animation: blink 1s steps(2) infinite; font-size: clamp(10px, 2.4vw, 14px); line-height: 1.8; }
+.overlay h2 { margin: 0; font-weight: 400; font-size: clamp(1.2rem, 4vw, 2rem); }
+.overlay .red { color: #ff5470; text-shadow: 3px 3px 0 #3a0a14; } .overlay .green { color: var(--green); text-shadow: 3px 3px 0 #0a3a14; }
+.overlay a { color: var(--cyan); }
+.go { background: var(--yellow); color: #14141a; border: 0; padding: .9rem 1.2rem; cursor: pointer; font-size: 11px; box-shadow: 4px 4px 0 #000; }
+.go:hover, .go:focus-visible { background: var(--pink); outline: none; }
+.stage.cp { width: min(100%, 860px); margin: 1.4rem auto; animation: pop .25s steps(4); }
+@keyframes pop { from { transform: scale(.9); opacity: 0; } }
+.stage.cp .go { margin-top: 1.4rem; }
+.reader { position: fixed; inset: 0; z-index: 75; overflow: auto; background: var(--bg); padding: 4.5rem 0 3rem; }
+.reader[hidden] { display: none; }
+.close { position: fixed; top: 4.2rem; right: 1rem; z-index: 76; background: var(--pink); color: #12031a; border: 0; padding: .6rem .8rem; cursor: pointer; font-size: 10px; }
+body.reading { overflow: hidden; }
 
 @media (max-width: 720px) {
-  body { font-size: 10px; padding-top: 6.2rem; }
-  .hud { padding: .5rem .6rem; }
-  .game { height: 160px; }
-  body { padding-bottom: 190px; }
+  body { font-size: 10px; }
+  .hud { padding: .4rem .5rem; gap: .4rem; }
+  .versions a { font-size: 8px; padding: .3rem .4rem; }
+  .hud button { padding: .3rem .4rem; font-size: 8px; }
 }
-@media (prefers-reduced-motion: reduce) { .crt, .attract .blink, .title-screen .press { animation: none; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .crt, .attract .blink, .overlay .blink, .stage.cp { animation: none; } html { scroll-behavior: auto; } }

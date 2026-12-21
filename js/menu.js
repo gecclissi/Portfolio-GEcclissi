@@ -8,7 +8,7 @@ const TXT = {
     open: "Abrir",
     cards: [
       { href: "rua.html", img: "assets/prev-rua.jpg", tag: "3D · rolagem", title: "Rua 3D", text: "Um gato acorda, pula a janela e atravessa a cidade desviando de carros, mostrando o que eu construí até encontrar uma gatinha." },
-      { href: "retro.html", img: "assets/prev-retro.jpg", tag: "pixel · fliperama", title: "Retrô", text: "Fliperama com fases, moedas e placar. Um gato de pixel corre no rodapé enquanto você rola." },
+      { href: "retro.html", img: "assets/prev-retro.jpg", tag: "pixel · jogável", title: "Retrô", text: "Fliperama jogável: pule os carros com o gatinho, pegue moedas e passe pelos checkpoints que mostram minha trajetória." },
       { href: "modern.html", img: "assets/prev-modern.jpg", tag: "AR · vidro", title: "Moderno", text: "Visual de realidade aumentada, com mira de escaneamento, painéis de vidro e um gato caminhando pela tela." },
       { href: "desconstruido.html", img: "assets/prev-decon.jpg", tag: "caos · interativo", title: "Desconstruído", text: "O site quebra a cada clique. Arraste os pedaços de volta para o lugar antes que o gato derrube mais alguma coisa." }
     ]
@@ -20,7 +20,7 @@ const TXT = {
     open: "Open",
     cards: [
       { href: "rua.html", img: "assets/prev-rua.jpg", tag: "3D · scroll", title: "3D Street", text: "A cat wakes up, jumps out of the window and crosses the city dodging cars, showing what I built until it meets a female cat." },
-      { href: "retro.html", img: "assets/prev-retro.jpg", tag: "pixel · arcade", title: "Retro", text: "Arcade with stages, coins and a score. A pixel cat runs along the bottom while you scroll." },
+      { href: "retro.html", img: "assets/prev-retro.jpg", tag: "pixel · playable", title: "Retro", text: "Playable arcade: jump the cars with the cat, grab coins and pass the checkpoints that show my background." },
       { href: "modern.html", img: "assets/prev-modern.jpg", tag: "AR · glass", title: "Modern", text: "Augmented-reality look, with a scanning reticle, glass panels and a cat walking across the screen." },
       { href: "desconstruido.html", img: "assets/prev-decon.jpg", tag: "chaos · interactive", title: "Deconstructed", text: "The site breaks with every click. Drag the pieces back into place before the cat knocks something else over." }
     ]
