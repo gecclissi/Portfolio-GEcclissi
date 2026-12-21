@@ -38,8 +38,9 @@
 .walker.startled svg { animation: wjump .45s ease-out; }
 @keyframes wjump { 40% { translate: 0 -22px; } }
 .walker.happy svg { animation: wjump .5s ease-out; }
-.w-bubble { position: absolute; left: 50%; top: -38px; transform: translateX(-50%) scale(.6); padding: 5px 10px; background: #fffaf0; color: #1a1020; font: 700 12px var(--font-mono, monospace); opacity: 0; transition: .2s; white-space: nowrap; max-width: min(80vw, 420px); pointer-events: none; box-shadow: 3px 3px 0 #000; }
-.w-bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
+.w-bubble { position: absolute; left: 0; top: -38px; transform: scale(.6); transform-origin: bottom left; padding: 5px 10px; background: #fffaf0; color: #1a1020; font: 700 12px var(--font-mono, monospace); opacity: 0; transition: .2s; white-space: nowrap; max-width: min(80vw, 420px); pointer-events: none; box-shadow: 3px 3px 0 #000; }
+.w-bubble.show { opacity: 1; transform: none; }
+.w-bubble.rgt { left: auto; right: 0; transform-origin: bottom right; }
 body.destroyed .walker svg { filter: drop-shadow(0 8px 8px #0009) hue-rotate(120deg) saturate(1.5); }
 
 @media (max-width: 720px) { .integrity { bottom: 70px; } .walker { bottom: 30px; } }

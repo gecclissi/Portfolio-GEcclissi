@@ -242,6 +242,7 @@
     }
     wx = 14 + p * Math.max(0, innerWidth - 300);
     walker.style.transform = `translateX(${wx}px)`;
+    bubble.classList.toggle("rgt", wx > innerWidth * 0.5);
     $("svg", walker).style.transform = `scaleX(${dir})`;
     if (!reduce && d !== 0 && Math.abs(wx - lastPaw) > 70) {
       lastPaw = wx;
