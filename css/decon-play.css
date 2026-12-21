@@ -1,0 +1,65 @@
+/* Peças faltando, bandeja, pata do gato, peixinhos e confete */
+:root { --pink-play: #ff6fb1; }
+
+.slot-empty { position: relative; cursor: default; background: repeating-linear-gradient(45deg, rgba(27, 16, 48, .10) 0 12px, rgba(255, 255, 255, .45) 12px 24px) !important; border: 3px dashed var(--ink, #1b1030) !important; box-shadow: none !important; opacity: 1 !important; transform: none; color: transparent !important; min-height: 54px; transition: background .2s; }
+.slot-empty > * { visibility: hidden; }
+.slot-empty::before { display: none !important; }
+.slot-empty::after { content: attr(data-hint); position: absolute !important; inset: 0 !important; left: 0 !important; right: 0 !important; top: 0 !important; width: auto !important; height: auto !important; border: 0 !important; border-radius: 0 !important; background: none !important; display: grid; place-items: center; text-align: center; font: 800 14px var(--font-mono, monospace); letter-spacing: .06em; color: var(--ink, #1b1030); visibility: visible; transform: none !important; padding: 4px; }
+.slot-empty:hover { transform: none !important; }
+.slot-empty.hover-ok { background: #c8f7d0 !important; border-style: solid !important; border-color: #2fd35b !important; }
+.slot-empty.hover-bad { background: #ffd0d0 !important; border-color: #ff2e3a !important; }
+.slot-empty.pulse { animation: slotpulse .5s ease-in-out 3; }
+@keyframes slotpulse { 50% { background-color: #fff3a0; transform: scale(1.04); } }
+.slot-pop { animation: slotpop .6s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes slotpop { 0% { transform: scale(.6) rotate(-6deg); } 60% { transform: scale(1.08) rotate(2deg); } 100% { transform: none; } }
+
+.tray { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 9300; width: min(92vw, 760px); background: var(--cream, #fff6d6); color: var(--ink, #1b1030); border: 4px solid var(--ink, #1b1030); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink, #1b1030); padding: 8px 12px 10px; transition: transform .6s ease, opacity .6s ease; }
+.tray.out { transform: translate(-50%, 160%); opacity: 0; }
+.tray-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; font: 800 14px var(--font-mono, monospace); letter-spacing: .06em; }
+.tray-count { background: var(--red, #ff2e3a); color: #fff; border: 2px solid var(--ink, #1b1030); border-radius: 999px; padding: 0 10px; font-size: 13px; }
+.tray-auto { margin-left: auto; font: 800 12px var(--font-mono, monospace); background: var(--sun, #ffe14d); color: var(--ink, #1b1030); border: 2px solid var(--ink, #1b1030); border-radius: 8px; padding: 3px 9px; cursor: pointer; box-shadow: 2px 2px 0 var(--ink, #1b1030); }
+.tray-auto:hover { background: var(--red, #ff2e3a); color: #fff; }
+.tray-list { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: thin; }
+.tray-item { flex: none; display: grid; gap: 3px; justify-items: center; cursor: grab; touch-action: none; user-select: none; transition: opacity .3s, transform .3s; }
+.tray-item:hover { transform: translateY(-3px) rotate(-2deg); }
+.tray-item.dragging { opacity: .3; cursor: grabbing; }
+.tray-item.gone { opacity: 0; transform: scale(.4); }
+.tray-thumb { position: relative; overflow: hidden; border-radius: 6px; background: #fff; border: 2px solid var(--ink, #1b1030); pointer-events: none; }
+.tray-thumb > * { pointer-events: none !important; }
+.tray-cap { font: 700 12px var(--font-mono, monospace); max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ghost { filter: drop-shadow(8px 10px 0 rgba(27, 16, 48, .35)); opacity: .96; border-radius: 10px; }
+.ghost * { pointer-events: none !important; }
+
+body.has-tray { padding-bottom: 150px; }
+body.has-tray .walker { bottom: 170px; }
+body.has-tray .integrity { bottom: auto; top: 86px; }
+body.has-tray .hud { bottom: 170px; }
+@media (max-width: 720px) { .tray { width: 96vw; bottom: 4px; } body.has-tray .integrity { top: 70px; } }
+
+/* pata do gato */
+.swat { position: fixed; z-index: 9250; pointer-events: none; width: 360px; height: 80px; filter: drop-shadow(0 6px 0 rgba(27, 16, 48, .3)); }
+.swat svg { display: block; }
+.claw { position: absolute; fill: none; stroke: #ff2e3a; stroke-width: 7; stroke-linecap: round; opacity: .85; animation: crackin .3s ease-out both; filter: drop-shadow(2px 2px 0 var(--ink, #1b1030)); }
+
+/* peixinhos */
+.fish { position: absolute; z-index: 20; background: none; border: 0; padding: 0; font-size: 22px; line-height: 1; cursor: pointer; opacity: .32; transform: rotate(var(--rot, 0deg)); transition: opacity .2s, transform .2s, filter .2s; filter: grayscale(.4); }
+.fish:hover, .fish:focus-visible { opacity: 1; transform: rotate(0) scale(1.5); filter: drop-shadow(0 0 6px #ffe14d); outline: none; }
+.fish.flying { opacity: 1; filter: none; pointer-events: none; }
+.fish-count { grid-column: 1 / -1; font-weight: 800; letter-spacing: .06em; }
+.undo-btn { grid-column: 1 / -1; justify-self: start; cursor: pointer; font: 800 13px var(--font-mono, monospace); background: var(--sun, #ffe14d); color: var(--ink, #1b1030); border: 2px solid var(--ink, #1b1030); border-radius: 8px; padding: 0 10px; line-height: 1.5; box-shadow: 2px 2px 0 var(--ink, #1b1030); }
+.undo-btn:hover { background: var(--red, #ff2e3a); color: #fff; }
+
+/* confete, chuva de gatos, painel de vitória */
+.confetti { position: fixed; top: -20px; z-index: 9700; pointer-events: none; border-radius: 2px; animation: confall 2.4s ease-in forwards; }
+@keyframes confall { to { transform: translate(var(--dx), 105vh) rotate(var(--r)); } }
+.rain { position: fixed; top: -50px; z-index: 9700; pointer-events: none; animation: confall 3s linear forwards; --dx: 0px; --r: 360deg; }
+.win { position: fixed; inset: 0; z-index: 9800; display: grid; place-items: center; background: rgba(27, 16, 48, .55); backdrop-filter: blur(3px); }
+.win-box { background: var(--cream, #fff6d6); color: var(--ink, #1b1030); border: 5px solid var(--ink, #1b1030); border-radius: 24px; box-shadow: 10px 10px 0 var(--red, #ff2e3a); padding: 28px 30px; max-width: min(92vw, 520px); text-align: center; transform: rotate(-1.5deg); animation: slotpop .6s cubic-bezier(.2, 1.6, .4, 1); }
+.win-box h2 { font: 400 clamp(30px, 6vw, 52px)/1 var(--font-display, Impact); letter-spacing: .03em; color: var(--red, #ff2e3a); -webkit-text-stroke: 2px var(--ink, #1b1030); text-shadow: 4px 4px 0 var(--ink, #1b1030); margin-bottom: 12px; paint-order: stroke fill; }
+.win-box p { font-weight: 700; margin-bottom: 16px; }
+.win-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 14px; }
+.win-links a { border: 3px solid var(--ink, #1b1030); border-radius: 12px; padding: 6px 14px; font-weight: 800; background: var(--sun, #ffe14d); box-shadow: 3px 3px 0 var(--ink, #1b1030); }
+.win-links a:hover { background: var(--red, #ff2e3a); color: #fff; }
+.win-x { cursor: pointer; font: 700 13px var(--font-mono, monospace); background: none; border: 0; text-decoration: underline; color: var(--ink, #1b1030); }
+
+@media (prefers-reduced-motion: reduce) { .confetti, .rain, .slot-pop, .slot-empty.pulse, .win-box { animation: none; } }

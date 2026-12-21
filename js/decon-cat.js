@@ -12,12 +12,12 @@
 
   const TXT = {
     pt: {
-      integrity: "INTEGRIDADE", hint: "clique para quebrar · arraste os pedaços para encaixar",
+      integrity: "INTEGRIDADE", hint: "faltam peças! arraste da bandeja · clique para quebrar · Ctrl+Z desfaz", nothing: "nada para desfazer", undone: "desfeito ↶",
       meow: ["miau.", "miau?", "prrr", "mrow!"], knock: "opa, caiu.", fixed: "encaixou!", all: "tudo no lugar ♥",
       scared: ["miau!!", "AAAA", "socorro"], broke: "o site rachou!"
     },
     en: {
-      integrity: "INTEGRITY", hint: "click to break · drag the pieces back into place",
+      integrity: "INTEGRITY", hint: "pieces are missing! drag from the tray · click to break · Ctrl+Z undoes", nothing: "nothing to undo", undone: "undone ↶",
       meow: ["meow.", "meow?", "purr", "mrow!"], knock: "oops, it fell.", fixed: "snapped!", all: "all back in place ♥",
       scared: ["meow!!", "AAAA", "help"], broke: "the site cracked!"
     }
@@ -66,8 +66,9 @@
   /* ---------- estado ---------- */
   let hits = 0, repaired = 0, penalty = 0;
   const loose = new Set();
+  const undoStack = [];
   const PIECES = ".skill, .job, .edu, .promo-card, .proj";
-  const IGNORE = "a, button, select, input, textarea, canvas, .pong-wrap, .promo-card, .lang-select, .nav, .walker, .integrity, .loose, .cursor, .cursor-dot";
+  const IGNORE = "a, button, select, input, textarea, canvas, .pong-wrap, .promo-card, .lang-select, .nav, .walker, .integrity, .loose, .cursor, .cursor-dot, .tray, .win, .fish, .swat, .undo-btn";
   let integrity = 100;
 
   function calc() { return clamp(Math.round(100 - hits * 5 - penalty + repaired * 3), 0, 100); }
@@ -115,6 +116,7 @@
     }
     cracks.appendChild(svg);
     if (cracks.children.length > 70) cracks.firstElementChild.remove();
+    return svg;
   }
 
   /* ---------- pedaços soltos ---------- */
@@ -153,14 +155,16 @@
     if (e.target.closest(IGNORE)) return;
     const px = e.pageX, py = e.pageY;
     hits++;
-    addCrack(px, py);
+    const crack = addCrack(px, py);
     const near = $$(PIECES)
-      .filter((el) => !loose.has(el))
+      .filter((el) => !loose.has(el) && !el.classList.contains("slot-empty"))
       .map((el) => { const r = el.getBoundingClientRect(); return { el, d: Math.hypot(r.left + r.width / 2 + scrollX - px, r.top + r.height / 2 + scrollY - py) }; })
       .filter((o) => o.d < 340)
       .sort((a, b) => a.d - b.d)
       .slice(0, 2);
     for (const { el } of near) looseify(el, sign() * rand(40, 130), sign() * rand(30, 90), sign() * rand(3, 10));
+    undoStack.push({ type: "break", els: near.map((o) => o.el), crack });
+    if (undoStack.length > 60) undoStack.shift();
     if (hits % 4 === 1) walker.classList.add("startled"), setTimeout(() => walker.classList.remove("startled"), 500);
     update();
     document.body.classList.add("shake-once");
@@ -218,6 +222,7 @@
     hits = 0; repaired = 0; penalty = 0;
     [...loose].forEach(release);
     cracks.innerHTML = "";
+    undoStack.length = 0;
     update();
   }
   $("#resetDeform")?.addEventListener("click", fullReset);
@@ -264,17 +269,60 @@
   $("svg", walker).addEventListener("click", (e) => {
     e.stopPropagation();
     const vis = $$(PIECES).filter((el) => {
-      if (loose.has(el)) return false;
+      if (loose.has(el) || el.classList.contains("slot-empty")) return false;
       const r = el.getBoundingClientRect();
       return r.top > 70 && r.bottom < innerHeight - 10 && r.width > 0;
     });
     if (!vis.length) { say(tx().meow[(Math.random() * tx().meow.length) | 0]); return; }
-    const el = vis[(Math.random() * vis.length) | 0];
+    knock(vis[(Math.random() * vis.length) | 0]);
+  });
+
+  /* o gato derruba uma peça (clique nele ou travessura automática) */
+  function knock(el) {
+    if (!el || loose.has(el)) return;
     say(tx().knock, 1600);
     penalty += 3;
     looseify(el, sign() * rand(10, 60), rand(120, 220), sign() * rand(12, 28), true);
+    undoStack.push({ type: "knock", el });
     update();
+  }
+
+  /* Ctrl+Z de verdade: desfaz a última quebra ou derrubada */
+  function snapHome(el) {
+    el.style.transition = "translate .3s cubic-bezier(.2,1.3,.4,1), rotate .3s";
+    el._off = { x: 0, y: 0, r: 0 };
+    applyOff(el);
+    setTimeout(() => release(el), 320);
+  }
+  function undo() {
+    const a = undoStack.pop();
+    if (!a) { say(tx().nothing, 1200); return; }
+    if (a.type === "break") {
+      hits = Math.max(0, hits - 1);
+      a.els.forEach((el) => { if (loose.has(el)) snapHome(el); });
+      a.crack?.remove();
+    } else {
+      penalty = Math.max(0, penalty - 3);
+      if (loose.has(a.el)) snapHome(a.el);
+    }
+    update();
+    say(tx().undone, 1200);
+  }
+  addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && !e.target.closest?.("input, textarea, select")) {
+      e.preventDefault();
+      undo();
+    }
   });
+  const undoBtn = document.createElement("button");
+  undoBtn.className = "undo-btn";
+  undoBtn.type = "button";
+  undoBtn.title = "Ctrl+Z";
+  undoBtn.textContent = "↶";
+  undoBtn.addEventListener("click", (e) => { e.stopPropagation(); undo(); });
+  hud.appendChild(undoBtn);
+
+  window.Decon = { say, tx, looseify, release, knock, undo, loose, update, PIECES, snapHome, walker, bump: (n = 1) => { repaired += n; update(); } };
 
   setInterval(() => {
     if (walker.dataset.mood === "panic") say(tx().scared[(Math.random() * 3) | 0], 1200);
