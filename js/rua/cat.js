@@ -87,11 +87,11 @@ export function createCat(opts = {}) {
   for (const side of [-1, 1]) {
     const g = new THREE.Group();
     g.position.set(-0.02, 0.22, side * 0.15);
-    const outer = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.24, 4), mFur);
+    const outer = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.24, 14), mFur);
     outer.position.y = 0.1;
     outer.rotation.y = Math.PI / 4;
     g.add(outer);
-    const inner = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.16, 4), mInner);
+    const inner = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.16, 14), mInner);
     inner.position.set(0.025, 0.085, 0);
     inner.rotation.y = Math.PI / 4;
     g.add(inner);

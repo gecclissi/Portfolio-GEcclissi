@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { createCat, defaultPose } from "./cat.js";
-import { buildWorld, applyTimeOfDay, L } from "./world.js";
+import { buildWorld, applyTimeOfDay, setAniso, L } from "./world.js";
 import { T, SKILLS, PROMOS, REPOS, CONTACT, getLang, setLang } from "../content.js";
 
 const $ = (s) => document.querySelector(s);
@@ -106,6 +106,7 @@ renderer.toneMappingExposure = 1.05;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.5, 1500);
 
+setAniso(Math.min(8, renderer.capabilities.getMaxAnisotropy()));
 const W = buildWorld(scene);
 const cat = createCat();
 scene.add(cat.root);
