@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="css/decon-play.css" />
   <link rel="stylesheet" href="css/summary.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='monospace'>⌬</text></svg>" />
+  <link rel="stylesheet" href="css/projicons.css" />
 </head>
 <body data-deform="0">
 
@@ -51,6 +52,7 @@
       <li><a href="#stack" data-i18n="nav_arsenal" data-scramble="arsenal">arsenal</a></li>
       <li><a href="#trajetoria" data-i18n="nav_trabalho" data-scramble="trabalho">trabalho</a></li>
       <li><a href="#pong" data-i18n="nav_jogo" data-scramble="jogo">jogo</a></li>
+      <li><a href="#trabalhos" data-i18n="nav_trab" data-scramble="projetos">projetos</a></li>
       <li><a href="#projetos" data-i18n="nav_repos" data-scramble="repos">repos</a></li>
       <li><a href="#contato" data-i18n="nav_contato" data-scramble="contato">contato</a></li>
     </ul>
@@ -266,6 +268,65 @@
             <button class="pong-start" id="pongStart" data-i18n="pong_start" data-scramble="► INICIAR">► INICIAR</button>
             <p class="pong-hint" data-i18n="pong_hint">arraste a barra ⟵ &nbsp;·&nbsp; ↑ ↓ &nbsp;·&nbsp; toque</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRABALHOS ===== -->
+    <section class="section projetos trabalhos" id="trabalhos" data-index="04">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title" data-i18n="sec_trab" data-scramble="projetos_em_que_trabalhei">projetos_em_que_trabalhei</h2>
+      </div>
+      <p class="sec-lead" data-i18n="trab_lead">Produtos, clientes e faculdade. Na Rua 3D o gato atravessa cada um.</p>
+      <div class="proj-list">
+        <a class="proj proj-card" href="https://hipercombo.com.br" target="_blank" rel="noopener" style="--pc:#ff3cd2">
+          <span class="proj-idx">/01</span>
+          <span class="proj-name"><i class="pico pico-arcade" aria-hidden="true"></i><small data-i18n="pj0_k">Projeto pessoal · no ar</small><span data-i18n="pj0_t">Hipercombo</span></span>
+          <span class="proj-desc" data-i18n="pj0_d">Arcade neon com cerca de 40 jogos grátis no navegador: arcade, puzzle, palavras e tabuleiro, desafios diários, ranking e duelos 1v1 em tempo real. Sem cadastro, sem instalar. O estúdio também lança jogos mobile próprios.</span>
+          <span class="proj-tags">Next.js · Three.js · Colyseus · Supabase · Redis</span>
+        </a>
+        <div class="proj proj-card" style="--pc:#ffd166">
+          <span class="proj-idx">/02</span>
+          <span class="proj-name"><i class="pico pico-news" aria-hidden="true"></i><small data-i18n="pj1_k">Cliente · Lumminy</small><span data-i18n="pj1_t">Portal de Notícias, web e mobile</span></span>
+          <span class="proj-desc" data-i18n="pj1_d">Portal de notícias com revistas, vídeos e outros conteúdos multimídia, em Flutter para entregar web e mobile, com backend em PayloadCMS sobre PostgreSQL.</span>
+          <span class="proj-tags">Flutter · PayloadCMS · PostgreSQL</span>
+        </div>
+        <div class="proj proj-card" style="--pc:#ff5d73">
+          <span class="proj-idx">/03</span>
+          <span class="proj-name"><i class="pico pico-gift" aria-hidden="true"></i><small data-i18n="pj2_k">Cliente · Lumminy</small><span data-i18n="pj2_t">Motor de Jogos para Promoções</span></span>
+          <span class="proj-desc" data-i18n="pj2_d">Plataforma web com jogos jogáveis para empresas fazerem campanhas promocionais.</span>
+          <span class="proj-tags">Next.js · ReactJS · PostgreSQL · Vercel</span>
+        </div>
+        <div class="proj proj-card" style="--pc:#7b9cff">
+          <span class="proj-idx">/04</span>
+          <span class="proj-name"><i class="pico pico-conveyor" aria-hidden="true"></i><small data-i18n="pj3_k">Cliente · Lumminy</small><span data-i18n="pj3_t">IoT: monitoramento de linha de produção</span></span>
+          <span class="proj-desc" data-i18n="pj3_d">MVP que monitora uma linha de produção de cabos em tempo real, ligando dispositivos embarcados a um painel na nuvem.</span>
+          <span class="proj-tags">C / C++ · AWS · Next.js · NestJS · RethinkDB</span>
+        </div>
+        <div class="proj proj-card" style="--pc:#e0a96d">
+          <span class="proj-idx">/05</span>
+          <span class="proj-name"><i class="pico pico-packer" aria-hidden="true"></i><small data-i18n="pj4_k">Cliente · Lumminy</small><span data-i18n="pj4_t">IoT: monitoramento de empacotadora</span></span>
+          <span class="proj-desc" data-i18n="pj4_d">MVP para rastrear e monitorar o uso de uma empacotadora industrial, do firmware à interface web.</span>
+          <span class="proj-tags">C / C++ · AWS · ReactJS · Docker</span>
+        </div>
+        <div class="proj proj-card" style="--pc:#ff6b57">
+          <span class="proj-idx">/06</span>
+          <span class="proj-name"><i class="pico pico-gas" aria-hidden="true"></i><small data-i18n="pj5_k">Faculdade · FIEC</small><span data-i18n="pj5_t">Detector de vazamento de gás de cozinha</span></span>
+          <span class="proj-desc" data-i18n="pj5_d">Reconhecimento de vazamento de gás de cozinha com IoT e um site online para acompanhar os alertas.</span>
+          <span class="proj-tags">IoT · Sensor de gás · Web</span>
+        </div>
+        <div class="proj proj-card" style="--pc:#35c2c1">
+          <span class="proj-idx">/07</span>
+          <span class="proj-name"><i class="pico pico-filter" aria-hidden="true"></i><small data-i18n="pj6_k">Techfilter · Water Solution</small><span data-i18n="pj6_t">Controle de filtros industriais</span></span>
+          <span class="proj-desc" data-i18n="pj6_d">Programação de filtros industriais em linguagem estruturada e um site para monitorar os dados.</span>
+          <span class="proj-tags">Automação industrial · Linguagem estruturada · Web</span>
+        </div>
+        <div class="proj proj-card" style="--pc:#5ee38a">
+          <span class="proj-idx">/08</span>
+          <span class="proj-name"><i class="pico pico-hospital" aria-hidden="true"></i><small data-i18n="pj7_k">Ebravo Consultoria</small><span data-i18n="pj7_t">Sistema hospitalar e sistemas legados</span></span>
+          <span class="proj-desc" data-i18n="pj7_d">Atualização de sistemas legados e criação, do zero, da base de um sistema web hospitalar: da integração com relógio de ponto ao controle de estoque e às prescrições médicas.</span>
+          <span class="proj-tags">Web · Sistemas legados · Hospitalar</span>
         </div>
       </div>
     </section>

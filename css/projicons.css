@@ -1,0 +1,47 @@
+/* Ícones animados dos projetos (versões retrô, moderna e desconstruída). Só CSS. */
+.proj-card { position: relative; }
+.proj-card small { display: block; font-size: .72em; letter-spacing: .06em; text-transform: uppercase; color: var(--pc, currentColor); opacity: .95; }
+.pico { position: relative; display: block; width: 44px; height: 44px; margin-bottom: .35rem; border-radius: 12px; background: color-mix(in srgb, var(--pc, #888) 22%, transparent); border: 2px solid var(--pc, #888); overflow: hidden; }
+.pico::before, .pico::after { content: ""; position: absolute; }
+
+/* fliperama: moeda girando */
+.pico-arcade::before { left: 12px; top: 12px; width: 16px; height: 16px; border-radius: 50%; background: #ffcf3a; box-shadow: inset 0 0 0 3px #e0a400; animation: pico-coin 1.1s linear infinite; }
+@keyframes pico-coin { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.1); } }
+
+/* notícias: linhas rolando */
+.pico-news::before { left: 8px; right: 8px; top: 0; height: 200%; background: repeating-linear-gradient(#fff9 0 3px, transparent 3px 9px); animation: pico-scroll 2.4s linear infinite; }
+@keyframes pico-scroll { to { transform: translateY(-50%); } }
+
+/* presente: tampa abrindo */
+.pico-gift::before { left: 10px; bottom: 8px; width: 20px; height: 16px; background: var(--pc); border-radius: 3px; box-shadow: inset 7px 0 0 #ffd166, inset -7px 0 0 transparent; }
+.pico-gift::after { left: 8px; top: 12px; width: 24px; height: 6px; background: #ffd166; border-radius: 2px; transform-origin: 0 100%; animation: pico-lid 1.6s ease-in-out infinite; }
+@keyframes pico-lid { 0%, 40%, 100% { transform: rotate(0); } 60%, 80% { transform: rotate(-40deg); } }
+
+/* esteira: listras andando */
+.pico-conveyor::before { left: 4px; right: 4px; bottom: 10px; height: 8px; border-radius: 4px; background: repeating-linear-gradient(90deg, #fff8 0 4px, transparent 4px 9px); background-size: 18px 100%; animation: pico-belt .7s linear infinite; }
+.pico-conveyor::after { left: 6px; bottom: 18px; width: 10px; height: 10px; border-radius: 50%; background: #ffd166; animation: pico-move 2.2s linear infinite; }
+@keyframes pico-belt { to { background-position: 18px 0; } }
+@keyframes pico-move { from { transform: translateX(0); } to { transform: translateX(22px); } }
+
+/* empacotadora: pistão */
+.pico-packer::before { left: 15px; top: 0; width: 10px; height: 18px; background: #c0c6d0; border-radius: 0 0 3px 3px; animation: pico-press .9s ease-in-out infinite; }
+.pico-packer::after { left: 11px; bottom: 6px; width: 18px; height: 12px; background: #c99a62; border-radius: 3px; }
+@keyframes pico-press { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(6px); } }
+
+/* gás: alerta piscando com ondas */
+.pico-gas::before { left: 15px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: #ff3b3b; animation: pico-blink .6s steps(2) infinite; }
+.pico-gas::after { left: 6px; top: 6px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--pc); animation: pico-wave 1.4s ease-out infinite; }
+@keyframes pico-blink { 50% { opacity: .2; } }
+@keyframes pico-wave { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+
+/* filtro: água subindo no tanque */
+.pico-filter::before { left: 12px; top: 6px; width: 16px; height: 28px; border-radius: 8px; border: 2px solid #c8ced8; }
+.pico-filter::after { left: 14px; bottom: 8px; width: 12px; height: 4px; border-radius: 0 0 6px 6px; background: #7fd8ff; animation: pico-fill 2s ease-in-out infinite alternate; }
+@keyframes pico-fill { to { height: 22px; } }
+
+/* hospital: cruz pulsando */
+.pico-hospital::before { left: 16px; top: 8px; width: 8px; height: 24px; background: var(--pc); border-radius: 2px; animation: pico-pulse 1.2s ease-in-out infinite; }
+.pico-hospital::after { left: 8px; top: 16px; width: 24px; height: 8px; background: var(--pc); border-radius: 2px; animation: pico-pulse 1.2s ease-in-out infinite; }
+@keyframes pico-pulse { 50% { transform: scale(1.18); } }
+
+@media (prefers-reduced-motion: reduce) { .pico::before, .pico::after { animation: none !important; } }

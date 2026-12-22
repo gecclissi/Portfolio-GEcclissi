@@ -14,8 +14,9 @@ export const L = {
   sidewalk: 0.2,         // altura da calçada
   roadX0: 43.6, roadX1: 52.4, laneA: 45.9, laneB: 50.1, median: 48.0,
   catZ: 0.6,
-  parkX: 238,
-  benchX: 262, benchY: 1.0
+  parkX: 288,
+  benchX: 312, benchY: 1.0,
+  projX0: 145, projStep: 9   // trecho dos projetos (o gato atravessa cada estação)
 };
 
 /* ---------- utilitários ---------- */
@@ -65,7 +66,7 @@ function labelCanvas(lines, { w = 512, h = 128, bg = "#111", fg = "#fff", sub = 
   }
   return c;
 }
-function signMesh(lines, w, h, opts) {
+export function signMesh(lines, w, h, opts) {
   const c = labelCanvas(lines, Object.assign({ w: 512, h: Math.round(512 * (h / w)) }, opts));
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -280,9 +281,9 @@ export function buildWorld(scene) {
   }
 
   /* chão: asfalto + calçadas + grama */
-  const asphalt = new THREE.Mesh(new THREE.PlaneGeometry(520, 60), new THREE.MeshStandardMaterial({ map: makeTex(asphaltCanvas(), 65, 7.5), roughness: 0.95 }));
+  const asphalt = new THREE.Mesh(new THREE.PlaneGeometry(640, 60), new THREE.MeshStandardMaterial({ map: makeTex(asphaltCanvas(), 80, 7.5), roughness: 0.95 }));
   asphalt.rotation.x = -Math.PI / 2;
-  asphalt.position.set(130, 0, -14);
+  asphalt.position.set(170, 0, -14);
   scene.add(asphalt);
   const swGrp = new THREE.Group(); scene.add(swGrp);
   const sw = (x0, x1, color) => {
@@ -293,7 +294,7 @@ export function buildWorld(scene) {
   };
   sw(-14, L.roadX0);
   sw(L.roadX1, L.parkX);
-  sw(L.parkX, 330, "#4f8a45");
+  sw(L.parkX, 420, "#4f8a45");
   // zebra
   const zebra = new THREE.Group(); scene.add(zebra);
   box(zebra, L.roadX1 - L.roadX0, 0.05, 20, "#2b2d36", (L.roadX0 + L.roadX1) / 2, 0.02, 5);
@@ -302,17 +303,17 @@ export function buildWorld(scene) {
   }
   // faixa tracejada da avenida (instanciada)
   const dashGeo = new THREE.BoxGeometry(3, 0.04, 0.22);
-  const dashes = new THREE.InstancedMesh(dashGeo, std("#e8d85a"), 60);
+  const dashes = new THREE.InstancedMesh(dashGeo, std("#e8d85a"), 90);
   const mtx = new THREE.Matrix4();
-  for (let i = 0; i < 60; i++) { mtx.makeTranslation(i * 5 - 10, 0.03, -9); dashes.setMatrixAt(i, mtx); }
+  for (let i = 0; i < 90; i++) { mtx.makeTranslation(i * 5 - 10, 0.03, -9); dashes.setMatrixAt(i, mtx); }
   scene.add(dashes);
   // meio-fio entre calçada e asfalto
-  box(scene, 520, 0.28, 0.4, "#b9bac2", 130, 0.14, -3.7);
+  box(scene, 640, 0.28, 0.4, "#b9bac2", 170, 0.14, -3.7);
 
   /* prédios (fundo) */
   const skipGap = (x) => x > L.roadX0 - 7 && x < L.roadX1 + 7;
   let x = -25, i = 0;
-  while (x < 330) {
+  while (x < 420) {
     const w = 10 + R() * 8;
     const cx = x + w / 2;
     const park = cx > L.parkX + 6;
@@ -324,7 +325,7 @@ export function buildWorld(scene) {
   }
   // segunda fileira
   x = -40; i = 0;
-  while (x < 340) {
+  while (x < 430) {
     const w = 14 + R() * 12;
     const h = 28 + R() * 34;
     building(x + w / 2, -48, w, h, 14, i++ + 2);
@@ -428,9 +429,9 @@ export function buildWorld(scene) {
       scene.add(b);
     }
   }
-  const busy = (px) => [[58, 84], [90, 138], [140, 164], [170, 212], [212, 238]].some(([a, b]) => px > a - 3 && px < b + 3);
-  for (let px = 14; px < 236; px += 26) if (!skipGap(px) && !busy(px)) lampPost(px);
-  for (let px = 8; px < 236; px += 22) if (!skipGap(px) && !busy(px)) tree(px, -2.2, 1);
+  const busy = (px) => [[58, 84], [90, 138], [138, 214], [220, 262], [262, 288]].some(([a, b]) => px > a - 3 && px < b + 3);
+  for (let px = 14; px < 286; px += 26) if (!skipGap(px) && !busy(px)) lampPost(px);
+  for (let px = 8; px < 286; px += 22) if (!skipGap(px) && !busy(px)) tree(px, -2.2, 1);
 
   /* ---------- paradas da história ---------- */
   // 1. outdoor "quem é ele?"
@@ -487,7 +488,7 @@ export function buildWorld(scene) {
 
   // 5. placas dos repositórios
   REPOS.forEach((r, k) => {
-    const px = 176 + k * 6.4, pz = -1.2;
+    const px = 226 + k * 6.4, pz = -1.2;
     cyl(scene, 0.12, 0.12, 5.6, "#3a3b46", px, 2.8 + L.sidewalk, pz, 8);
     const s = signMesh([r.name, r.tags], 5.4, 1.9, { bg: ["#ff5470", "#4ea8de", "#06d6a0", "#e8c547", "#c77dff", "#ff8c42"][k], fg: "#14141a", sub: "#14141acc" });
     s.position.set(px, 5.4 + L.sidewalk, pz + 0.15);
@@ -497,7 +498,7 @@ export function buildWorld(scene) {
 
   // 6. escola
   {
-    const px = 224, pz = -4;
+    const px = 274, pz = -4;
     box(scene, 22, 11, 4.4, "#caa57a", px, 5.5 + L.sidewalk, pz);
     box(scene, 22.6, 0.6, 5, "#8a6a4a", px, 11.3 + L.sidewalk, pz);
     const pedi = new THREE.Mesh(new THREE.ConeGeometry(5.6, 3.2, 4), std("#8a6a4a"));

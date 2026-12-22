@@ -47,6 +47,78 @@ export const REPOS = [
   { name: "Fox Game 3D", url: "https://github.com/gecclissi/Fox_Game-3D-Unity", tags: "Unity · C# · 3D" }
 ];
 
+/* Projetos em que o Gabriel trabalhou. "sign" e "origin" vão nas placas 3D (neutros quanto ao idioma). */
+export const PROJECTS = [
+  { id: "hipercombo", emblem: "arcade", color: "#ff3cd2", url: "https://hipercombo.com.br", sign: "Hipercombo", origin: "hipercombo.com.br",
+    tags: "Next.js · Three.js · Colyseus · Supabase · Redis",
+    title: { pt: "Hipercombo", en: "Hipercombo" },
+    kick: { pt: "Projeto pessoal · no ar", en: "Personal project · live" },
+    desc: {
+      pt: "Arcade neon com cerca de 40 jogos grátis no navegador: arcade, puzzle, palavras e tabuleiro, desafios diários, ranking e duelos 1v1 em tempo real. Sem cadastro, sem instalar. O estúdio também lança jogos mobile próprios.",
+      en: "Neon arcade with about 40 free browser games: arcade, puzzle, word and board, daily challenges, rankings and real-time 1v1 duels. No sign-up, no install. The studio also ships its own mobile games."
+    } },
+  { id: "news", emblem: "news", color: "#ffd166", sign: "News Portal", origin: "Lumminy",
+    tags: "Flutter · PayloadCMS · PostgreSQL",
+    title: { pt: "Portal de Notícias, web e mobile", en: "News Portal, web and mobile" },
+    kick: { pt: "Cliente · Lumminy", en: "Client · Lumminy" },
+    desc: {
+      pt: "Portal de notícias com revistas, vídeos e outros conteúdos multimídia, em Flutter para entregar web e mobile, com backend em PayloadCMS sobre PostgreSQL.",
+      en: "News portal with magazines, videos and other multimedia content, built in Flutter for web and mobile, with a PayloadCMS backend on PostgreSQL."
+    } },
+  { id: "promo", emblem: "gift", color: "#ff5d73", sign: "Promo Games", origin: "Lumminy",
+    tags: "Next.js · ReactJS · PostgreSQL · Vercel",
+    title: { pt: "Motor de Jogos para Promoções", en: "Promotions Game Engine" },
+    kick: { pt: "Cliente · Lumminy", en: "Client · Lumminy" },
+    desc: {
+      pt: "Plataforma web com jogos jogáveis para empresas fazerem campanhas promocionais.",
+      en: "Web platform with playable games that lets companies run promotional campaigns."
+    } },
+  { id: "iotline", emblem: "conveyor", color: "#7b9cff", sign: "IoT Line Monitor", origin: "Lumminy",
+    tags: "C / C++ · AWS · Next.js · NestJS · RethinkDB",
+    title: { pt: "IoT: monitoramento de linha de produção", en: "IoT: production line monitoring" },
+    kick: { pt: "Cliente · Lumminy", en: "Client · Lumminy" },
+    desc: {
+      pt: "MVP que monitora uma linha de produção de cabos em tempo real, ligando dispositivos embarcados a um painel na nuvem.",
+      en: "MVP that monitors a cable production line in real time, connecting embedded devices to a cloud dashboard."
+    } },
+  { id: "packer", emblem: "packer", color: "#e0a96d", sign: "IoT Packer Monitor", origin: "Lumminy",
+    tags: "C / C++ · AWS · ReactJS · Docker",
+    title: { pt: "IoT: monitoramento de empacotadora", en: "IoT: packer monitoring" },
+    kick: { pt: "Cliente · Lumminy", en: "Client · Lumminy" },
+    desc: {
+      pt: "MVP para rastrear e monitorar o uso de uma empacotadora industrial, do firmware à interface web.",
+      en: "MVP to track and monitor the usage of an industrial packer, from firmware to the web interface."
+    } },
+  { id: "gas", emblem: "gas", color: "#ff6b57", sign: "Gas Leak Detector", origin: "FIEC",
+    tags: "IoT · Sensor de gás · Web",
+    title: { pt: "Detector de vazamento de gás de cozinha", en: "Kitchen gas leak detector" },
+    kick: { pt: "Faculdade · FIEC", en: "College · FIEC" },
+    desc: {
+      pt: "Reconhecimento de vazamento de gás de cozinha com IoT e um site online para acompanhar os alertas.",
+      en: "Kitchen gas leak detection with IoT and an online site to follow the alerts."
+    } },
+  { id: "filter", emblem: "filter", color: "#35c2c1", sign: "Filter Control", origin: "Techfilter",
+    tags: "Automação industrial · Linguagem estruturada · Web",
+    title: { pt: "Controle de filtros industriais", en: "Industrial filter control" },
+    kick: { pt: "Techfilter · Water Solution", en: "Techfilter · Water Solution" },
+    desc: {
+      pt: "Programação de filtros industriais em linguagem estruturada e um site para monitorar os dados.",
+      en: "Programming of industrial filters in a structured language, plus a site to monitor the data."
+    } },
+  { id: "hospital", emblem: "hospital", color: "#5ee38a", sign: "Hospital System", origin: "Ebravo",
+    tags: "Web · Sistemas legados · Hospitalar",
+    title: { pt: "Sistema hospitalar e sistemas legados", en: "Hospital system and legacy systems" },
+    kick: { pt: "Ebravo Consultoria", en: "Ebravo Consultoria" },
+    desc: {
+      pt: "Atualização de sistemas legados e criação, do zero, da base de um sistema web hospitalar: da integração com relógio de ponto ao controle de estoque e às prescrições médicas.",
+      en: "Updates to legacy systems and the from-scratch foundation of a hospital web system: from time-clock integration to stock control and medical prescriptions."
+    } }
+];
+export const PROJ_TXT = {
+  pt: { title: "Projetos em que trabalhei", lead: "Produtos, clientes e faculdade. Na Rua 3D o gato atravessa cada um.", visit: "Visitar" },
+  en: { title: "Projects I worked on", lead: "Products, clients and college. On the 3D street the cat walks through each one.", visit: "Visit" }
+};
+
 /* Resumo para recrutadores (aparece no menu e como painel em todas as versões) */
 export const SUMMARY = {
   pt: {

@@ -1,5 +1,5 @@
 // Seções em HTML usadas pelas versões retrô e moderna (o estilo vem do CSS de cada página).
-import { SKILLS, REPOS, CONTACT } from "./content.js";
+import { T, SKILLS, REPOS, PROJECTS, PROJ_TXT, CONTACT } from "./content.js";
 
 export function buildSections(t) {
   const s = t.sections;
@@ -19,6 +19,16 @@ export function buildSections(t) {
       id: "work", title: s.work,
       html: `<div class="jobs">${t.jobs.map((j) => `<article class="job"><div class="when">${j.when}</div><h3>${j.title}</h3>
         <p class="co">${j.co} <em>${j.tag}</em></p><p>${j.desc}</p><p class="tags">${j.stack}</p></article>`).join("")}</div>`
+    },
+    {
+      id: "projects", title: PROJ_TXT[t === T.en ? "en" : "pt"].title,
+      html: (() => {
+        const L = t === T.en ? "en" : "pt", tx = PROJ_TXT[L];
+        return `<p>${tx.lead}</p><div class="repos projs">${PROJECTS.map((p) => {
+          const tag = p.url ? `a class="repo proj-card" href="${p.url}" target="_blank" rel="noopener"` : `div class="repo proj-card"`;
+          return `<${tag} style="--pc:${p.color}"><i class="pico pico-${p.emblem}" aria-hidden="true"></i><small>${p.kick[L]}</small><b>${p.title[L]}${p.url ? " ↗" : ""}</b><span>${p.desc[L]}</span><em>${p.tags}</em></${p.url ? "a" : "div"}>`;
+        }).join("")}</div>`;
+      })()
     },
     {
       id: "repos", title: s.repos,

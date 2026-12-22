@@ -1,7 +1,8 @@
 import * as THREE from "three";
 import { createCat, defaultPose } from "./cat.js";
 import { buildWorld, applyTimeOfDay, setAniso, L } from "./world.js";
-import { T, SKILLS, PROMOS, REPOS, CONTACT, getLang, setLang } from "../content.js";
+import { buildProjects } from "./projects.js";
+import { T, SKILLS, REPOS, PROJECTS, PROJ_TXT, CONTACT, getLang, setLang } from "../content.js";
 
 const $ = (s) => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -49,13 +50,19 @@ S("w5", null, "walk", at(98.5), at(111.5));
 S("job1", 1.5, "sit", at(111.5), at(111.5), { card: "job1" });
 S("w6", null, "walk", at(111.5), at(124.5));
 S("job2", 1.5, "sit", at(124.5), at(124.5), { card: "job2" });
-S("w7", null, "walk", at(124.5), at(190));
-S("repos", 2.2, "sit", at(190), at(190), { card: "repos" });
-S("w9", null, "walk", at(190), at(219));
-S("edu", 1.6, "sit", at(219), at(219), { card: "edu" });
-S("w10", null, "walk", at(219), at(256.5));
-S("jbench", 0.5, "jump", at(256.5), [259.9, L.benchY, 0.5], { h: 1.3, cam: { z: 11, y: 4.2, ax: 3 } });
-S("end", 3, "end", [259.9, L.benchY, 0.5], [259.9, L.benchY, 0.5], { card: "contact", bubble: "♥", cam: { z: 10.5, y: 4.4, ax: 3.4 } });
+S("w7", null, "walk", at(124.5), at(L.projX0 - 4.5));
+PROJECTS.forEach((p, k) => {
+  const cx = L.projX0 + k * L.projStep;
+  if (k) S("pw" + k, null, "walk", at(cx - L.projStep + 3.6), at(cx - 3.6));
+  S("p" + k, 1.25, "walk", at(cx - 3.6), at(cx + 3.6), { card: "p" + k, slow: true });
+});
+S("w8", null, "walk", at(L.projX0 + (PROJECTS.length - 1) * L.projStep + 3.6), at(240));
+S("repos", 2.2, "sit", at(240), at(240), { card: "repos" });
+S("w9", null, "walk", at(240), at(269));
+S("edu", 1.6, "sit", at(269), at(269), { card: "edu" });
+S("w10", null, "walk", at(269), at(306.5));
+S("jbench", 0.5, "jump", at(306.5), [309.9, L.benchY, 0.5], { h: 1.3, cam: { z: 11, y: 4.2, ax: 3 } });
+S("end", 3, "end", [309.9, L.benchY, 0.5], [309.9, L.benchY, 0.5], { card: "contact", bubble: "♥", cam: { z: 10.5, y: 4.4, ax: 3.4 } });
 
 let TOTAL = 0;
 for (const s of segs) { s.s = TOTAL; TOTAL += s.w; s.e = TOTAL; }
@@ -70,7 +77,7 @@ function segAt(w) {
 }
 
 /* hora do dia por posição */
-const TOD = [[-9, 0.0], [5, 0.08], [40, 0.28], [100, 0.5], [170, 0.64], [205, 0.74], [232, 0.88], [252, 0.97], [270, 1]];
+const TOD = [[-9, 0.0], [5, 0.08], [40, 0.28], [100, 0.5], [140, 0.54], [214, 0.6], [220, 0.64], [255, 0.74], [282, 0.88], [302, 0.97], [320, 1]];
 function todAt(x) {
   if (x <= TOD[0][0]) return TOD[0][1];
   for (let i = 1; i < TOD.length; i++) {
@@ -108,6 +115,7 @@ const camera = new THREE.PerspectiveCamera(40, 1, 0.5, 1500);
 
 setAniso(Math.min(8, renderer.capabilities.getMaxAnisotropy()));
 const W = buildWorld(scene);
+const STATIONS = buildProjects(scene, PROJECTS);
 const cat = createCat();
 scene.add(cat.root);
 const girl = createCat({ fur: "#f2f2f6", dark: "#aeb0c4", belly: "#ffffff", iris: "#6ec8ff", inner: "#ffb6c8", bow: true });
@@ -180,13 +188,22 @@ function cardHTML(id, t) {
       return `${n("02 / " + sec.work)}<div class="when">${j.when}</div><h2>${j.title}</h2><p class="big">${j.co} · ${j.tag}</p><p>${j.desc}</p><p class="tags">${j.stack}</p>`;
     }
     case "repos":
-      return `${n("03")}<h2>${sec.repos}</h2><p>${t.reposLead}</p>
+      return `${n("04")}<h2>${sec.repos}</h2><p>${t.reposLead}</p>
         ${REPOS.map((r, i) => `<div class="repo"><a href="${r.url}" target="_blank" rel="noopener">${r.name} ↗</a><p>${t.reposDesc[i]}</p><span class="tags">${r.tags}</span></div>`).join("")}
         <div class="links"><a href="${CONTACT.github}?tab=repositories" target="_blank" rel="noopener"><span>${t.reposAll}</span><span>${CONTACT.githubLabel}</span></a></div>`;
     case "edu":
-      return `${n("04")}<h2>${sec.edu}</h2>${t.edu.map(([w, h, p]) => `<div class="repo"><span class="when">${w}</span><p class="big" style="margin:.1rem 0">${h}</p><p>${p}</p></div>`).join("")}`;
+      return `${n("05")}<h2>${sec.edu}</h2>${t.edu.map(([w, h, p]) => `<div class="repo"><span class="when">${w}</span><p class="big" style="margin:.1rem 0">${h}</p><p>${p}</p></div>`).join("")}`;
+    default: {
+      if (/^p\d+$/.test(id)) {
+        const k = Number(id.slice(1)), p = PROJECTS[k], tx = PROJ_TXT[lang];
+        return `${n("03 / " + tx.title + " · " + String(k + 1).padStart(2, "0") + "/" + String(PROJECTS.length).padStart(2, "0"))}
+          <div class="when" style="color:${p.color}">${p.kick[lang]}</div><h2>${p.title[lang]}</h2><p>${p.desc[lang]}</p><p class="tags">${p.tags}</p>
+          ${p.url ? `<div class="links"><a href="${p.url}" target="_blank" rel="noopener"><span>${tx.visit}</span><span>${p.origin} ↗</span></a></div>` : ""}`;
+      }
+      break;
+    }
     case "contact":
-      return `${n("05")}<h2>${sec.contact}</h2><p class="big">${t.contactLead}</p>
+      return `${n("06")}<h2>${sec.contact}</h2><p class="big">${t.contactLead}</p>
         <div class="links">
           <a href="mailto:${CONTACT.email}"><span>${t.labels.email}</span><span>${CONTACT.email}</span></a>
           <a href="${CONTACT.linkedin}" target="_blank" rel="noopener"><span>linkedin</span><span>${CONTACT.linkedinLabel}</span></a>
@@ -213,7 +230,7 @@ function setCard(id) {
 /* ============================================================
    UI: idioma, paradas, hero
    ============================================================ */
-const STOPS = [["sleep", "start"], ["about", "about"], ["stack", "stack"], ["job0", "work"], ["repos", "repos"], ["edu", "edu"], ["end", "contact"]];
+const STOPS = [["sleep", "start"], ["about", "about"], ["stack", "stack"], ["job0", "work"], ["p0", "projects"], ["repos", "repos"], ["edu", "edu"], ["end", "contact"]];
 function renderStatic() {
   const t = T[lang];
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
@@ -224,7 +241,7 @@ function renderStatic() {
   const nav = t.nav;
   for (const a of document.querySelectorAll("[data-nav]")) a.textContent = nav[a.dataset.nav];
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  const labels = { start: lang === "pt" ? "início" : "start", about: t.sections.about, stack: t.sections.stack, work: t.sections.work, repos: "repos", edu: lang === "pt" ? "formação" : "education", contact: t.sections.contact };
+  const labels = { start: lang === "pt" ? "início" : "start", about: t.sections.about, stack: t.sections.stack, work: t.sections.work, repos: "repos", edu: lang === "pt" ? "formação" : "education", contact: t.sections.contact, projects: lang === "pt" ? "projetos" : "projects" };
   $("#stops").innerHTML = STOPS.map(([id, k]) => `<button data-stop="${id}">${labels[k]}</button>`).join("");
   shownCard = null;
 }
@@ -355,6 +372,8 @@ function frame() {
   W.roomLight.intensity = 28 * (1 - smooth(x, -1, 14));
   W.shade.material.emissiveIntensity = 0.5 + 0.5 * (1 - smooth(x, -1, 14));
 
+  // estações de projeto (animam conforme o gato se aproxima)
+  for (const st of STATIONS) st.update(state.t, x - st.x, reduce);
   // carros
   updateCars(w);
   if (!reduce) {
